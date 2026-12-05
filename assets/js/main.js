@@ -4,6 +4,219 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.events-list').forEach((list, listIndex) => {
+    const track = list.querySelector('.events-track');
+    const cards = Array.from(list.querySelectorAll('.events-track > .event-card'));
+    const archive = list.querySelector('.events-archive');
+    const archiveList = list.querySelector('.events-archive__list');
+    const emptyMessage = list.querySelector('.events-list__empty');
+    const autoplayButton = list.querySelector('.events-list__autoplay');
+    const previousButton = list.querySelector('[data-event-prev]');
+    const nextButton = list.querySelector('[data-event-next]');
+    cards.forEach((card, cardIndex) => {
+      const poster = card.querySelector('.event-card__poster');
+      const image = poster?.querySelector('img');
+      const details = card.querySelector('.event-card__expand');
+      const summary = details?.querySelector('summary');
+      const title = card.querySelector('h4');
+      if (!poster || !image || !details || !summary || !title) return;
+
+      const imageLink = image.parentElement.closest('a');
+      const imageContainer = imageLink || image;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'event-card__poster-button';
+      button.setAttribute('aria-label', `${summary.textContent.trim()}: ${title.textContent.trim()}`);
+      details.id = details.id || `event-details-${listIndex}-${cardIndex}`;
+      button.setAttribute('aria-controls', details.id);
+      button.setAttribute('aria-expanded', String(details.open));
+      imageContainer.replaceWith(button);
+      button.append(image);
+      if (imageLink) {
+        imageLink.textContent = imageLink.getAttribute('aria-label');
+        const imageLinkParagraph = document.createElement('p');
+        imageLinkParagraph.append(imageLink);
+        details.append(imageLinkParagraph);
+      }
+      button.addEventListener('click', () => { details.open = !details.open; });
+      details.addEventListener('toggle', () => {
+        button.setAttribute('aria-expanded', String(details.open));
+      });
+    });
+    if (!track || !archive || !archiveList || !emptyMessage ||
+        !autoplayButton || !previousButton || !nextButton) return;
+
+    const dateFormatter = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit'
+    });
+    const todayInHue = () => {
+      const parts = dateFormatter.formatToParts(new Date());
+      const part = type => parts.find(item => item.type === type).value;
+      return `${part('year')}-${part('month')}-${part('day')}`;
+    };
+    const validDate = value => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return false;
+      const parsed = new Date(`${value}T00:00:00Z`);
+      return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+    };
+    const archiveItems = new Map();
+    const statusLabels = new Map();
+    cards.forEach(card => {
+      const start = card.querySelector('[data-event-start]')?.getAttribute('datetime');
+      const end = card.dataset.eventEnd;
+      if ((start && !validDate(start)) || (end && !validDate(end)) ||
+          (validDate(start) && validDate(end) && end < start)) {
+        console.error('Invalid event dates:', start, end, card);
+      }
+      const label = document.createElement('span');
+      label.className = 'event-card__state';
+      card.querySelector('.event-card__status').append(label);
+      statusLabels.set(card, label);
+    });
+
+    let activeCards = [];
+    const updateEventLists = () => {
+      const today = todayInHue();
+      cards.forEach(card => {
+        const start = card.querySelector('[data-event-start]')?.getAttribute('datetime');
+        const end = card.dataset.eventEnd;
+        const datesValid = (!start || validDate(start)) && (!end || validDate(end)) &&
+          (!start || !end || end >= start);
+        const archiveDate = end || start;
+        const ended = datesValid && archiveDate && archiveDate < today;
+        let state = 'unknown';
+        if (datesValid && start) {
+          if (start > today) state = 'upcoming';
+          else if ((end && today <= end) || start === today) state = 'ongoing';
+        }
+        const label = statusLabels.get(card);
+        label.textContent = list.dataset[`${state}Label`];
+        label.dataset.state = state;
+        if (ended) {
+          let item = archiveItems.get(card);
+          if (!item) {
+            item = document.createElement('li');
+            item.dataset.eventDate = validDate(start) ? start : archiveDate;
+            const row = document.createElement('details');
+            const heading = document.createElement('summary');
+            const name = document.createElement('span');
+            name.className = 'events-archive__name';
+            name.textContent = `${item.dataset.eventDate.split('-').reverse().join('/')} - ${card.querySelector('h4').textContent.trim()}`;
+            heading.append(name);
+            card.querySelector('.event-card__expand').open = true;
+            row.append(heading, card);
+            item.append(row);
+            archiveItems.set(card, item);
+          }
+          if (item.parentElement !== archiveList) {
+            item.querySelector('details').append(card);
+            const nextItem = Array.from(archiveList.children).find(existing => existing.dataset.eventDate < item.dataset.eventDate);
+            archiveList.insertBefore(item, nextItem || null);
+          }
+        } else {
+          const item = archiveItems.get(card);
+          if (card.parentElement !== track) {
+            const nextCard = cards.slice(cards.indexOf(card) + 1).find(next => next.parentElement === track);
+            track.insertBefore(card, nextCard || null);
+            if (item) item.remove();
+          }
+        }
+      });
+      activeCards = cards.filter(card => card.parentElement === track);
+      archive.hidden = archiveList.children.length === 0;
+      track.hidden = activeCards.length === 0;
+      emptyMessage.hidden = activeCards.length !== 0;
+      autoplayButton.hidden = activeCards.length < 2;
+      previousButton.hidden = activeCards.length < 2;
+      nextButton.hidden = activeCards.length < 2;
+    };
+    updateEventLists();
+    window.setInterval(updateEventLists, 60000);
+    document.addEventListener('visibilitychange', updateEventLists);
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let paused = reducedMotion.matches;
+    let hovering = false;
+    let dragging = false;
+    let interactionUntil = 0;
+    const updateAutoplayButton = () => {
+      autoplayButton.textContent = paused ? autoplayButton.dataset.playLabel : autoplayButton.dataset.pauseLabel;
+    };
+    updateAutoplayButton();
+    const moveCards = direction => {
+      const bounds = track.getBoundingClientRect();
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if (maxScroll <= 1) return;
+      const positions = activeCards.map(card => track.scrollLeft + card.getBoundingClientRect().left - bounds.left);
+      let target;
+      if (direction > 0) {
+        target = positions.find(position => position > track.scrollLeft + 1);
+        if (target === undefined || track.scrollLeft >= maxScroll - 1) target = 0;
+      } else {
+        target = positions.slice().reverse().find(position => position < track.scrollLeft - 1);
+        if (target === undefined) target = maxScroll;
+      }
+      const wraps = (direction > 0 && target === 0) || (direction < 0 && target === maxScroll);
+      track.scrollTo({ left: Math.min(target, maxScroll), behavior: reducedMotion.matches || wraps ? 'instant' : 'smooth' });
+    };
+
+    previousButton.addEventListener('click', () => {
+      interactionUntil = Date.now() + 5000;
+      moveCards(-1);
+    });
+    nextButton.addEventListener('click', () => {
+      interactionUntil = Date.now() + 5000;
+      moveCards(1);
+    });
+    track.addEventListener('keydown', event => {
+      if (event.target !== track || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+      event.preventDefault();
+      interactionUntil = Date.now() + 5000;
+      moveCards(event.key === 'ArrowRight' ? 1 : -1);
+    });
+
+    autoplayButton.addEventListener('click', () => {
+      paused = !paused;
+      interactionUntil = Date.now() + 5000;
+      updateAutoplayButton();
+    });
+    track.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') hovering = true;
+    });
+    track.addEventListener('pointerleave', event => {
+      if (event.pointerType === 'mouse') hovering = false;
+    });
+    track.addEventListener('pointerdown', () => {
+      dragging = true;
+      interactionUntil = Date.now() + 5000;
+    });
+    const endInteraction = () => {
+      if (dragging) {
+        dragging = false;
+        interactionUntil = Date.now() + 5000;
+      }
+    };
+    window.addEventListener('pointerup', endInteraction);
+    window.addEventListener('pointercancel', endInteraction);
+    track.addEventListener('wheel', () => { interactionUntil = Date.now() + 5000; }, { passive: true });
+    reducedMotion.addEventListener('change', event => {
+      if (event.matches) {
+        paused = true;
+        updateAutoplayButton();
+      }
+    });
+
+    window.setInterval(() => {
+      const bounds = track.getBoundingClientRect();
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if (paused || hovering || dragging || document.hidden || Date.now() < interactionUntil ||
+          track.contains(document.activeElement) || track.querySelector('details[open]') ||
+          bounds.bottom <= 0 || bounds.top >= window.innerHeight || maxScroll <= 1) return;
+
+      moveCards(1);
+    }, 5000);
+  });
+
   // Detect homepage dynamically to apply custom organic scroll snapping
   const pathname = window.location.pathname;
   const isHomePage = pathname === '/' || 
