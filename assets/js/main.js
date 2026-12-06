@@ -129,6 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
       autoplayButton.hidden = activeCards.length < 2;
       previousButton.hidden = activeCards.length < 2;
       nextButton.hidden = activeCards.length < 2;
+      document.dispatchEvent(new CustomEvent('fairyhouse:events-updated'));
     };
     updateEventLists();
     window.setInterval(updateEventLists, 60000);
@@ -494,6 +495,66 @@ document.addEventListener('DOMContentLoaded', () => {
     };
   }
 
+  function getUpcomingEventTickerItems(isEn) {
+    const dateFormatter = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit'
+    });
+    const todayParts = dateFormatter.formatToParts(new Date());
+    const part = type => todayParts.find(item => item.type === type)?.value;
+    const today = `${part('year')}-${part('month')}-${part('day')}`;
+
+    const upcomingEvents = Array.from(document.querySelectorAll('.event-card'))
+      .map(card => {
+        const time = card.querySelector('[data-event-start]');
+        return {
+          title: card.querySelector('h4')?.textContent.trim(),
+          start: time?.getAttribute('datetime'),
+          dateLabel: time?.textContent.trim()
+        };
+      })
+      .filter(event => event.title && event.start && event.start > today)
+      .sort((a, b) => a.start.localeCompare(b.start));
+
+    const label = isEn ? 'Upcoming Hue event' : 'Sự kiện sắp diễn ra';
+    return upcomingEvents.map(event => ({ ...event, label }));
+  }
+
+  function renderHeaderTicker(ticker, weatherMessage) {
+    const isEn = window.location.pathname.includes('/en/');
+    const events = getUpcomingEventTickerItems(isEn);
+    const visibleEvents = events.slice(0, 2);
+    const eventTexts = visibleEvents.map(event => `${event.label} ${event.title} — ${event.dateLabel}`);
+    const remainingCount = Math.max(0, events.length - visibleEvents.length);
+    const remainingText = remainingCount
+      ? (isEn ? `+${remainingCount} more event${remainingCount > 1 ? 's' : ''}` : `+${remainingCount} sự kiện khác`)
+      : '';
+    const messageParts = eventTexts.map(eventText => `NEW - ${eventText}`);
+    if (remainingText) messageParts.push(remainingText);
+    const message = messageParts.length
+      ? `${weatherMessage}  •  ${messageParts.join('  •  ')}`
+      : weatherMessage;
+
+    ticker.dataset.weatherMessage = weatherMessage;
+    if (ticker.dataset.renderedMessage === message) return;
+    ticker.dataset.renderedMessage = message;
+
+    ticker.querySelectorAll('.weather-ticker__text').forEach(item => {
+      item.replaceChildren(document.createTextNode(weatherMessage));
+      visibleEvents.forEach((event, index) => {
+        const eventText = eventTexts[index];
+        item.append(document.createTextNode('  •  '));
+        const newBadge = document.createElement('span');
+        newBadge.className = 'weather-ticker__new';
+        newBadge.textContent = 'NEW';
+        item.append(newBadge, document.createTextNode(` - ${eventText}`));
+      });
+
+      if (remainingText) {
+        item.append(document.createTextNode(`  •  ${remainingText}`));
+      }
+    });
+  }
+
   function ensureHeaderWeatherTicker() {
     const header = document.querySelector('.header');
     if (!header) return null;
@@ -520,9 +581,7 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
     `;
 
-    ticker.querySelectorAll('.weather-ticker__text').forEach(item => {
-      item.textContent = loadingText;
-    });
+    renderHeaderTicker(ticker, loadingText);
 
     header.appendChild(ticker);
     return ticker;
@@ -559,13 +618,18 @@ document.addEventListener('DOMContentLoaded', () => {
       ? `Hue now ${codeInfo.emoji} ${temp}°C, feels ${feels}°C, humidity ${humidity}%, wind ${wind} km/h${forecastText}`
       : `Thời tiết Huế ${codeInfo.emoji} ${temp}°C, cảm giác ${feels}°C, độ ẩm ${humidity}%, gió ${wind} km/h${forecastText}`;
 
-    ticker.querySelectorAll('.weather-ticker__text').forEach(item => {
-      item.textContent = message;
-    });
+    renderHeaderTicker(ticker, message);
   }
 
   const headerWeatherTicker = ensureHeaderWeatherTicker();
   if (headerWeatherTicker) {
+    document.addEventListener('fairyhouse:events-updated', () => {
+      const ticker = document.querySelector('.weather-ticker');
+      if (ticker?.dataset.weatherMessage) {
+        renderHeaderTicker(ticker, ticker.dataset.weatherMessage);
+      }
+    });
+
     const apiUrl = `https://api.open-meteo.com/v1/forecast?latitude=${HUE_WEATHER_LOCATION.latitude}&longitude=${HUE_WEATHER_LOCATION.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=${HUE_WEATHER_LOCATION.timezone}`;
 
     const loadWeather = () => {
