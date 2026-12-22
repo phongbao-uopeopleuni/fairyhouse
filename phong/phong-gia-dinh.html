@@ -24,9 +24,13 @@
   <meta property="og:image" content="https://www.fairyshousehue.com/assets/images/og-image.jpg">
 
   <!-- Style Sheets -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..700&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;display=swap">
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
 
     <!-- Sticky Header -->
   <header class="header">
@@ -45,7 +49,7 @@
         <ul class="nav-menu" id="nav-menu">
           <li><a href="/index.html" class="nav-menu__link">Trang chủ</a></li>
           <li><a href="/gioi-thieu.html" class="nav-menu__link">Giới thiệu</a></li>
-          <li><a href="/phong.html" class="nav-menu__link nav-menu__link--active">Phòng nghỉ</a></li>
+          <li><a href="/phong.html" class="nav-menu__link nav-menu__link--active" aria-current="true">Phòng nghỉ</a></li>
           <li><a href="/cam-nang-hue.html" class="nav-menu__link">Cẩm nang Huế</a></li>
           
           <li class="nav-menu__socials">
@@ -71,7 +75,7 @@
     </div>
   </header>
 
-  <main class="container">
+  <main id="main-content" tabindex="-1" class="container">
     
     <!-- Room details header -->
     <div class="room-header">
@@ -89,22 +93,25 @@
     <div class="room-gallery">
       <div class="room-gallery__main">
         <img 
-          src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1200&h=675&q=80" 
-          alt="Hình ảnh tổng quan Phòng Phong cách Nhật Super King 1 rộng thoáng đón nắng tự nhiên" 
+          src="/assets/images/content/super-king-1-1600.webp" 
+          alt="Phòng Phong cách Nhật Super King 1 với bục gỗ và tranh hoa đỏ" 
+          width="1600" 
+          height="1067" 
+          fetchpriority="high" 
           id="gallery-main"
           referrerPolicy="no-referrer"
           style="transition: opacity 0.15s ease-in-out;"
         >
       </div>
       <div class="room-gallery__grid">
-        <div class="room-gallery__thumb room-gallery__thumb--active" data-large-img="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1200&h=675&q=80">
-          <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=150&h=110&q=80" alt="Bố cục nghỉ ngơi rộng rãi của Phòng Phong cách Nhật Super King 1" referrerPolicy="no-referrer">
+        <div class="room-gallery__thumb room-gallery__thumb--active" data-large-img="/assets/images/content/super-king-1-1600.webp">
+          <img src="/assets/images/content/super-king-1-640.webp" alt="Phòng Phong cách Nhật Super King 1 với bục gỗ và tranh hoa đỏ" referrerPolicy="no-referrer">
         </div>
-        <div class="room-gallery__thumb" data-large-img="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&h=675&q=80">
-          <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=150&h=110&q=80" alt="Hệ thống tủ gỗ đựng đồ và kệ treo tiện lợi" loading="lazy" decoding="async" referrerPolicy="no-referrer">
+        <div class="room-gallery__thumb" data-large-img="/assets/images/content/super-king-1-goc-rong-1600.webp">
+          <img src="/assets/images/content/super-king-1-goc-rong-640.webp" alt="Góc nhìn toàn cảnh Phòng Phong cách Nhật Super King 1" loading="lazy" decoding="async" referrerPolicy="no-referrer">
         </div>
-        <div class="room-gallery__thumb" data-large-img="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=1200&h=675&q=80">
-          <img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=150&h=110&q=80" alt="Nhà vệ sinh sạch mát được sát trùng tiệt khuẩn" loading="lazy" decoding="async" referrerPolicy="no-referrer">
+        <div class="room-gallery__thumb" data-large-img="/assets/images/content/super-king-1-cua-so-1600.webp">
+          <img src="/assets/images/content/super-king-1-cua-so-640.webp" alt="Cửa sổ và bàn trà thấp trong Phòng Phong cách Nhật Super King 1" loading="lazy" decoding="async" referrerPolicy="no-referrer">
         </div>
       </div>
     </div>

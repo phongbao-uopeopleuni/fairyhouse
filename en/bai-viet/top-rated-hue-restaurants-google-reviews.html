@@ -15,9 +15,13 @@
   <link rel="icon" type="image/png" href="/assets/images/optimized/favicon-96.png">
 
   <!-- Style Sheets -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..700&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;display=swap">
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
 
     <!-- Sticky Header -->
   <header class="header">
@@ -37,7 +41,7 @@
           <li><a href="/en/index.html" class="nav-menu__link">Home</a></li>
           <li><a href="/en/gioi-thieu.html" class="nav-menu__link">About Us</a></li>
           <li><a href="/en/phong.html" class="nav-menu__link">Rooms</a></li>
-          <li><a href="/en/cam-nang-hue.html" class="nav-menu__link nav-menu__link--active">Hue Guide</a></li>
+          <li><a href="/en/cam-nang-hue.html" class="nav-menu__link nav-menu__link--active" aria-current="true">Hue Guide</a></li>
           
           <li class="nav-menu__socials">
             <a href="https://www.facebook.com/profile.php?id=61579428786646" class="social-icon-link social-icon-link--facebook" target="_blank" rel="noopener noreferrer" title="Facebook - Fairy's House Huế">
@@ -62,7 +66,7 @@
     </div>
   </header>
 
-  <main class="container">
+  <main id="main-content" tabindex="-1" class="container">
     
     <!-- Article Header -->
     <div class="article-header" style="max-width: 800px; margin: 0 auto 3rem;">
@@ -80,8 +84,8 @@
       
       <div style="border-radius: 8px; overflow: hidden; height: 420px; margin-bottom: 2rem;">
         <img 
-          src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=1200&h=630&q=80" 
-          alt=" Hue's beloved traditional cakes such as Banh Beo, Nam, and Bot Loc" 
+          src="/assets/images/content/am-thuc-hue-4-1024.webp" srcset="/assets/images/content/am-thuc-hue-4-640.webp 640w, /assets/images/content/am-thuc-hue-4-1024.webp 1024w" sizes="(max-width: 767px) calc(100vw - 2rem), 800px" width="1024" height="683" 
+          alt="Hue specialty dishes" 
           style="width: 100%; height: 100%; object-fit: cover;"
           referrerPolicy="no-referrer"
         >
@@ -162,8 +166,8 @@
 
         <div style="border-radius: 8px; overflow: hidden; height: 350px; margin-top: 3rem; margin-bottom: 2rem;">
           <img 
-            src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&h=450&q=80" 
-            alt="Fairy's House cozy bedroom" 
+            src="/assets/images/content/king-1-cua-so-1200.webp" srcset="/assets/images/content/king-1-cua-so-640.webp 640w, /assets/images/content/king-1-cua-so-1200.webp 1200w" sizes="(max-width: 767px) calc(100vw - 2rem), 800px" width="1200" height="800" 
+            alt="King 1 bedroom at Fairy's House Huế" 
             style="width: 100%; height: 100%; object-fit: cover;"
             referrerPolicy="no-referrer"
             loading="lazy" decoding="async"
@@ -171,7 +175,7 @@
         </div>
 
         <h2 style="font-size: 1.45rem; color: var(--color-primary); margin-top: 2rem; margin-bottom: 1rem; font-weight: 600;">Savor the Flavors and Cozy stays at Fairy's House</h2>
-        <p>Discovering Hue's high-rated culinary marvels becomes infinitely easier when you are staying at a prime, accessible spot. Located at 19 Luong Van Can, **Fairy's House Huế** places you right at the edge of the historic An Cuu ward, placing all legendary food coordinates above within a brief, effortless 5-to-10 minute motorbike drive.</p>
+        <p>Discovering Hue's high-rated culinary marvels becomes infinitely easier when you are staying at a prime, accessible spot. Located at 19 Luong Van Can, <a href="/en/phong.html" class="text-link">Fairy's House Huế</a> places you right at the edge of the historic An Cuu ward, placing all legendary food coordinates above within a brief, effortless 5-to-10 minute motorbike drive.</p>
         <p>After a beautiful, satisfying day of culinary discovery across the town, return to our quiet oasis, slip on soft slippers, and relax in a sun-baked linen bed with custom herbal teas. Let us treat you to standard Hue warmth!</p>
         
         <p style="text-align: center; margin-top: 2.5rem;">

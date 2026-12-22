@@ -16,9 +16,13 @@
   <link rel="icon" type="image/png" href="/assets/images/optimized/favicon-96.png">
 
   <!-- Style Sheets -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..700&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;display=swap">
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
 
     <!-- Sticky Header -->
   <header class="header">
@@ -37,7 +41,7 @@
         <ul class="nav-menu" id="nav-menu">
           <li><a href="/en/index.html" class="nav-menu__link">Home</a></li>
           <li><a href="/en/gioi-thieu.html" class="nav-menu__link">About Us</a></li>
-          <li><a href="/en/phong.html" class="nav-menu__link nav-menu__link--active">Rooms</a></li>
+          <li><a href="/en/phong.html" class="nav-menu__link nav-menu__link--active" aria-current="page">Rooms</a></li>
           <li><a href="/en/cam-nang-hue.html" class="nav-menu__link">Hue Guide</a></li>
           
           <li class="nav-menu__socials">
@@ -63,7 +67,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
 
 
     <!-- Rooms List Section -->
@@ -71,7 +75,7 @@
       <div class="container">
         <div class="section__meta" style="margin-bottom: 4rem;">
           <span class="section__sub">Explore Stays</span>
-          <h2 class="section__title">Find Your Perfect Space</h2>
+          <h1 class="section__title">Find Your Perfect Space</h1>
           <p class="section__intro">Every room is equipped with posture-relieving pocket spring mattresses, 100% fine thread-count cotton sheet collections, cold air conditioning, and continuous high-pressure hot/cold en-suite showers.</p>
         </div>
 
@@ -82,7 +86,7 @@
             <div class="room-showcase__media">
               <span class="card__badge" style="position: absolute; top: 1rem; left: 1rem; z-index: 5;">Bestseller</span>
               <img 
-                src="/organized-images/04-rooms/phong-doi-cua-so-rem-fairys-house-hue-02.jpg" 
+                fetchpriority="high" src="/assets/images/content/king-1-cua-so-1200.webp" srcset="/assets/images/content/king-1-cua-so-640.webp 640w, /assets/images/content/king-1-cua-so-1200.webp 1200w" sizes="(max-width: 767px) calc(100vw - 2rem), 620px" width="1200" height="800" 
                 alt="King 1 room detail" 
                 referrerPolicy="no-referrer"
               >
@@ -132,9 +136,9 @@
               </div>
             </div>
             <div class="room-showcase__media">
-              <span class="card__badge" style="position: absolute; top: 1rem; left: 1rem; z-index: 5; background-color: var(--color-secondary);">New</span>
+              <span class="card__badge" style="position: absolute; top: 1rem; left: 1rem; z-index: 5; background-color: var(--color-secondary-deep);">New</span>
               <img 
-                src="/organized-images/04-rooms/phong-doi-rattan-ban-trang-diem-fairys-house-hue-03.jpg" 
+                src="/assets/images/content/king-2-1200.webp" srcset="/assets/images/content/king-2-640.webp 640w, /assets/images/content/king-2-1200.webp 1200w" sizes="(max-width: 767px) calc(100vw - 2rem), 620px" width="1200" height="800" 
                 alt="King 2 room interior" 
                 referrerPolicy="no-referrer"
                 loading="lazy" decoding="async"
@@ -147,7 +151,7 @@
             <div class="room-showcase__media">
               <span class="card__badge" style="position: absolute; top: 1rem; left: 1rem; z-index: 5; background-color: var(--color-accent);">Unique</span>
               <img 
-                src="/organized-images/04-rooms/phong-doi-xanh-mint-rattan-fairys-house-hue-05.jpg" 
+                src="/assets/images/content/king-3-1200.webp" srcset="/assets/images/content/king-3-640.webp 640w, /assets/images/content/king-3-1200.webp 1200w" sizes="(max-width: 767px) calc(100vw - 2rem), 620px" width="1200" height="1800" 
                 alt="King 3 room setting" 
                 referrerPolicy="no-referrer"
                 loading="lazy" decoding="async"
@@ -203,7 +207,7 @@
                 <span class="card__badge" style="position: static; background: rgba(74, 103, 91, 0.72); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 12px; padding: 0.55rem 0.95rem; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 10px 24px rgba(44, 31, 29, 0.16);">Balcony View</span>
               </div>
               <img 
-                src="/organized-images/04-rooms/phong-gia-dinh-phong-cach-nhat-fairys-house-hue-01.jpg" 
+                src="/assets/images/content/super-king-1-1200.webp" srcset="/assets/images/content/super-king-1-640.webp 640w, /assets/images/content/super-king-1-1200.webp 1200w" sizes="(max-width: 767px) calc(100vw - 2rem), 620px" width="1200" height="800" 
                 alt="Japanese Style Super King 1 room interior" 
                 referrerPolicy="no-referrer"
                 loading="lazy" decoding="async"
@@ -216,7 +220,7 @@
             <div class="room-showcase__media">
               <span class="card__badge" style="position: absolute; top: 1rem; left: 1rem; z-index: 5;">Value</span>
               <img 
-                src="/organized-images/04-rooms/phong-doi-tuong-xanh-mint-fairys-house-hue-04.jpg" 
+                src="/assets/images/content/super-king-2-1200.webp" srcset="/assets/images/content/super-king-2-640.webp 640w, /assets/images/content/super-king-2-1200.webp 1200w" sizes="(max-width: 767px) calc(100vw - 2rem), 620px" width="1200" height="800" 
                 alt="Japanese Style Super King 2 room interior" 
                 referrerPolicy="no-referrer"
                 loading="lazy" decoding="async"
@@ -256,7 +260,7 @@
           
           <div class="feature-box">
             <h3 class="feature-box__title" style="color: var(--color-accent);">⏱ Check-in & Check-out</h3>
-            <p class="feature-box__desc">Check-in: <strong>From 14:00 PM</strong><br>Check-out: <strong>Before 12:00 PM</strong><br>Late checkouts or early entries depend on room vacancy; feel free to request early luggage drop.</p>
+            <p class="feature-box__desc">Check-in: <strong>From 14:00</strong><br>Check-out: <strong>Before 12:00 noon</strong><br>Late checkouts or early entries depend on room vacancy; feel free to request early luggage drop.</p>
           </div>
 
           <div class="feature-box">
