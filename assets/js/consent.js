@@ -2,7 +2,7 @@
  * Hỏi ý kiến khách trước khi bật Google Analytics 4.
  *
  * - Chưa điền GA_MEASUREMENT_ID: không hiện thanh hỏi, không tải gì.
- * - Hỏi lại khi tải mỗi trang mới; lựa chọn chỉ áp dụng cho trang hiện tại.
+ * - Hỏi một lần trong phiên truy cập (cùng tab); không hỏi lại khi chuyển trang hoặc tải lại.
  * - Khách chưa chọn hoặc từ chối: không tải mã của Google.
  * - Khách đồng ý: chỉ tải GA trên tên miền chính, nên Preview/localhost không gửi số liệu.
  */
@@ -11,6 +11,7 @@
 export const GA_MEASUREMENT_ID = 'G-7359V5NFE0';
 
 const PRODUCTION_HOST = 'www.fairyshousehue.com';
+const SESSION_KEY = 'fairy-consent-session';
 const ONE_YEAR_SECONDS = 365 * 24 * 60 * 60;
 
 const TEXT = {
@@ -31,6 +32,23 @@ const TEXT = {
     accept: 'Accept',
   },
 };
+
+function readChoice(win) {
+  try {
+    const saved = win.sessionStorage.getItem(SESSION_KEY);
+    return ['granted', 'denied'].includes(saved) ? saved : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveChoice(win, analytics) {
+  try {
+    win.sessionStorage.setItem(SESSION_KEY, analytics);
+  } catch {
+    // Nếu trình duyệt chặn lưu trữ, chỉ áp dụng lựa chọn trên trang hiện tại.
+  }
+}
 
 function startAnalytics(win, id) {
   win[`ga-disable-${id}`] = false;
@@ -107,6 +125,7 @@ export function initConsent(win, id = GA_MEASUREMENT_ID) {
   };
 
   const choose = (analytics) => {
+    saveChoice(win, analytics);
     apply(analytics);
     closeBar();
   };
@@ -160,9 +179,26 @@ export function initConsent(win, id = GA_MEASUREMENT_ID) {
     footerLine.append(' · ', options);
   }
 
-  win.fairyConsent = { analytics: 'pending' };
-  if (win.location.hostname === PRODUCTION_HOST) win[`ga-disable-${id}`] = true;
-  openBar();
+  const restoreChoice = () => {
+    const saved = readChoice(win);
+    if (saved) {
+      if (win.fairyConsent?.analytics !== saved) apply(saved);
+      if (bar) closeBar();
+      return;
+    }
+    if (win.location.hostname === PRODUCTION_HOST) {
+      if (win.fairyConsent?.analytics === 'granted') stopAnalytics(win, id);
+      win[`ga-disable-${id}`] = true;
+    }
+    win.fairyConsent = { analytics: 'pending' };
+    openBar();
+  };
+
+  restoreChoice();
+  // Back/forward cache có thể giữ lựa chọn cũ của trang trước khi khách đổi ý.
+  win.addEventListener('pageshow', event => {
+    if (event.persisted) restoreChoice();
+  });
 }
 
 if (typeof window !== 'undefined') initConsent(window);
