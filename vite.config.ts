@@ -35,6 +35,7 @@ export default defineConfig(() => {
           top_dia_diem_an_uong: path.resolve(__dirname, 'bai-viet/top-dia-diem-an-uong-google-review-hue.html'),
           top_quan_ca_phe: path.resolve(__dirname, 'bai-viet/top-quan-ca-phe-muoi-va-dep-o-hue.html'),
           chinh_sach_rieng_tu: path.resolve(__dirname, 'chinh-sach-rieng-tu.html'),
+          dieu_khoan_quy_dinh: path.resolve(__dirname, 'dieu-khoan-quy-dinh.html'),
           error_404: path.resolve(__dirname, '404.html'),
           // English (ENG) version files
           main_en: path.resolve(__dirname, 'en/index.html'),
@@ -50,6 +51,7 @@ export default defineConfig(() => {
           top_dia_diem_an_uong_en: path.resolve(__dirname, 'en/bai-viet/top-rated-hue-restaurants-google-reviews.html'),
           top_quan_ca_phe_en: path.resolve(__dirname, 'en/bai-viet/best-salt-coffee-and-cafes-in-hue.html'),
           chinh_sach_rieng_tu_en: path.resolve(__dirname, 'en/chinh-sach-rieng-tu.html'),
+          dieu_khoan_quy_dinh_en: path.resolve(__dirname, 'en/dieu-khoan-quy-dinh.html'),
           error_404_en: path.resolve(__dirname, 'en/404.html'),
         },
       },

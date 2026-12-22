@@ -16,7 +16,7 @@ const ONE_YEAR_SECONDS = 365 * 24 * 60 * 60;
 const TEXT = {
   vi: {
     label: 'Tùy chọn riêng tư',
-    message: 'Chúng tôi muốn dùng Google Analytics để biết trang nào và nút liên hệ nào hữu ích. Chỉ bật khi bạn đồng ý.',
+    message: 'Fairy’s House xin phép dùng Google Analytics để cải thiện website. Bạn đồng ý chứ?',
     policy: 'Chính sách riêng tư',
     policyUrl: '/chinh-sach-rieng-tu.html',
     decline: 'Từ chối',
@@ -24,7 +24,7 @@ const TEXT = {
   },
   en: {
     label: 'Privacy options',
-    message: "We'd like to use Google Analytics to learn which pages and contact buttons are useful. It only runs if you agree.",
+    message: 'May we use Google Analytics to improve our website?',
     policy: 'Privacy policy',
     policyUrl: '/en/chinh-sach-rieng-tu.html',
     decline: 'Decline',
@@ -163,8 +163,8 @@ export function initConsent(win, id = GA_MEASUREMENT_ID) {
     win.addEventListener('resize', placeBar);
   };
 
-  const footer = document.querySelector('.footer-bottom');
-  if (footer) {
+  const footerLine = document.querySelector('.footer-privacy');
+  if (footerLine) {
     const options = document.createElement('button');
     options.type = 'button';
     options.className = 'consent-options';
@@ -174,9 +174,7 @@ export function initConsent(win, id = GA_MEASUREMENT_ID) {
       opener = options;
       bar.querySelector('button').focus();
     });
-    const line = document.createElement('p');
-    line.append(createPolicyLink(), ' · ', options);
-    footer.append(line);
+    footerLine.append(' · ', options);
   }
 
   const saved = readChoice(win);
