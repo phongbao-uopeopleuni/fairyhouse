@@ -163,8 +163,8 @@ export function initConsent(win, id = GA_MEASUREMENT_ID) {
     win.addEventListener('resize', placeBar);
   };
 
-  const footer = document.querySelector('.footer-bottom');
-  if (footer) {
+  const footerLine = document.querySelector('.footer-privacy');
+  if (footerLine) {
     const options = document.createElement('button');
     options.type = 'button';
     options.className = 'consent-options';
@@ -174,9 +174,7 @@ export function initConsent(win, id = GA_MEASUREMENT_ID) {
       opener = options;
       bar.querySelector('button').focus();
     });
-    const line = document.createElement('p');
-    line.append(createPolicyLink(), ' · ', options);
-    footer.append(line);
+    footerLine.append(' · ', options);
   }
 
   const saved = readChoice(win);

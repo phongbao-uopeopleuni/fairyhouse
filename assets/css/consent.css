@@ -87,6 +87,7 @@
 }
 
 .privacy-page h2 {
+  scroll-margin-top: 50px;
   margin: 2rem 0 0.6rem;
   font-size: 1.25rem;
   color: var(--color-primary);
