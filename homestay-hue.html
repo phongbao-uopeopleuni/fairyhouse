@@ -449,18 +449,5 @@
 
   <script type="module" src="/assets/js/main.js"></script>
 
-  <!-- Conversion Tracking -->
-  <script>
-    (function () {
-      document.addEventListener('click', function (e) {
-        var el = e.target.closest('[data-conversion]');
-        if (!el) return;
-        var action = el.getAttribute('data-conversion');
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({ event: 'cta_click', cta_type: action });
-      });
-    })();
-  </script>
-
 </body>
 </html>
