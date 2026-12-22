@@ -11,6 +11,8 @@
   <meta name="robots" content="index, follow">
 
   <link rel="canonical" href="https://www.fairyshousehue.com/">
+  <link rel="alternate" hreflang="vi" href="https://www.fairyshousehue.com/">
+  <link rel="alternate" hreflang="en" href="https://www.fairyshousehue.com/en/index.html">
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/images/optimized/favicon-96.png">
   <link rel="apple-touch-icon" href="/assets/images/optimized/favicon-96.png">
   <link rel="preload" as="image" href="/assets/images/optimized/hero-home-900.webp" type="image/webp" media="(max-width: 767px)" fetchpriority="high">
@@ -41,6 +43,9 @@
   <!-- <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({‘gtm.start’:new Date().getTime(),event:’gtm.js’});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!=’dataLayer’?’&l=’+l:’’;j.async=true;j.src=’https://www.googletagmanager.com/gtm.js?id=’+i+dl;f.parentNode.insertBefore(j,f);})(window,document,’script’,’dataLayer’,’GTM-XXXXXXX’);</script> -->
 
   <!-- Style Sheets -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..700&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;display=swap">
   <link rel="stylesheet" href="/assets/css/style.css">
 
   <!-- Structured Data: LodgingBusiness (Local SEO) -->
@@ -95,6 +100,7 @@
   </script>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
 
     <!-- Sticky Header -->
   <header class="header" id="header">
@@ -111,7 +117,7 @@
       <!-- Main Navigation Menu -->
       <nav>
         <ul class="nav-menu" id="nav-menu">
-          <li><a href="/index.html" class="nav-menu__link nav-menu__link--active">Trang chủ</a></li>
+          <li><a href="/index.html" class="nav-menu__link nav-menu__link--active" aria-current="page">Trang chủ</a></li>
           <li><a href="/gioi-thieu.html" class="nav-menu__link">Giới thiệu</a></li>
           <li><a href="/phong.html" class="nav-menu__link">Phòng nghỉ</a></li>
           <li><a href="/cam-nang-hue.html" class="nav-menu__link">Cẩm nang Huế</a></li>
@@ -139,7 +145,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <!-- Hero Section -->
     <section class="hero hero--home">
       <div class="container hero__content">
@@ -507,7 +513,7 @@
         <div class="features-grid">
           <div class="feature-box">
             <h3 class="feature-box__title">Phòng nghỉ sạch sẽ, ấm cúng</h3>
-            <p class="feature-box__desc">Không gian phòng gọn gàng, sáng sủa, phù hợp cho cặp đôi, gia đình nhỏ hoặc khách du lịch cần nơi nghỉ thoải mái tại Huế.</p>
+            <p class="feature-box__desc"><a href="/phong.html" class="text-link">Không gian phòng</a> gọn gàng, sáng sủa, phù hợp cho cặp đôi, gia đình nhỏ hoặc khách du lịch cần nơi nghỉ thoải mái tại Huế.</p>
           </div>
           <div class="feature-box">
             <h3 class="feature-box__title">Bãi đậu xe rộng rãi, thoải mái</h3>
@@ -611,14 +617,14 @@
             </div>
           </div>
           <div class="gallery-item-wrapper" data-category="interior" style="position: relative; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm); aspect-ratio: 4/3; background-color: var(--border-light);">
-            <img src="/organized-images/03-common-space/khuvucgiatsay.jpg" alt="Khu vực giặt sấy thông thoáng" style="width: 100%; height: 100%; object-fit: cover;" class="gallery-item-img" loading="lazy" decoding="async">
+            <img src="/organized-images/03-common-space/khuvucgiatsay.jpg" srcset="/assets/images/optimized/gallery/khuvucgiatsay-640.webp 640w" sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1199px) calc((100vw - 4rem) / 2), 320px" alt="Khu vực giặt sấy thông thoáng" style="width: 100%; height: 100%; object-fit: cover;" class="gallery-item-img" loading="lazy" decoding="async">
             <div class="gallery-item-overlay" style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); padding: 1rem; color: #FFFFFF; text-align: left;">
               <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.85; font-family: var(--font-sans);">Không gian bên trong</span>
               <p style="color: #FFFFFF; margin: 0.2rem 0 0; font-size: 1rem; font-family: var(--font-serif); font-weight: 600;">Vị trí giặt sấy thông thoáng</p>
             </div>
           </div>
           <div class="gallery-item-wrapper" data-category="interior" style="position: relative; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm); aspect-ratio: 4/3; background-color: var(--border-light);">
-            <img src="/organized-images/03-common-space/maygiatsay.jpg" alt="Máy giặt sấy mới và hiện đại" style="width: 100%; height: 100%; object-fit: cover;" class="gallery-item-img" loading="lazy" decoding="async">
+            <img src="/organized-images/03-common-space/maygiatsay.jpg" srcset="/assets/images/optimized/gallery/maygiatsay-640.webp 640w" sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1199px) calc((100vw - 4rem) / 2), 320px" alt="Máy giặt sấy mới và hiện đại" style="width: 100%; height: 100%; object-fit: cover;" class="gallery-item-img" loading="lazy" decoding="async">
             <div class="gallery-item-overlay" style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); padding: 1rem; color: #FFFFFF; text-align: left;">
               <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.85; font-family: var(--font-sans);">Không gian bên trong</span>
               <p style="color: #FFFFFF; margin: 0.2rem 0 0; font-size: 1rem; font-family: var(--font-serif); font-weight: 600;">Máy giặt sấy mới, hiện đại</p>
@@ -670,14 +676,14 @@
           </div>
 
           <div class="gallery-item-wrapper" data-category="exterior" style="position: relative; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm); aspect-ratio: 4/3; background-color: var(--border-light);">
-            <img src="/assets/images/exterior/z7902721506798_02f4a277ed0834a844ab87abf27afe54.jpg" alt="S&#226;n th&#432;&#7907;ng c&#243; khu v&#7921;c u&#7889;ng tr&#224; ng&#7855;m c&#7843;nh" style="width: 100%; height: 100%; object-fit: cover;" class="gallery-item-img" loading="lazy" decoding="async">
+            <img src="/assets/images/exterior/z7902721506798_02f4a277ed0834a844ab87abf27afe54.jpg" srcset="/assets/images/optimized/gallery/z7902721506798_02f4a277ed0834a844ab87abf27afe54-640.webp 640w" sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1199px) calc((100vw - 4rem) / 2), 320px" alt="S&#226;n th&#432;&#7907;ng c&#243; khu v&#7921;c u&#7889;ng tr&#224; ng&#7855;m c&#7843;nh" style="width: 100%; height: 100%; object-fit: cover;" class="gallery-item-img" loading="lazy" decoding="async">
             <div class="gallery-item-overlay" style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); padding: 1rem; color: #FFFFFF; text-align: left;">
               <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.85; font-family: var(--font-sans);">Kh&#244;ng gian b&#234;n ngo&#224;i</span>
               <p style="color: #FFFFFF; margin: 0.2rem 0 0; font-size: 1rem; font-family: var(--font-serif); font-weight: 600;">S&#226;n th&#432;&#7907;ng u&#7889;ng tr&#224; ng&#7855;m c&#7843;nh</p>
             </div>
           </div>
           <div class="gallery-item-wrapper" data-category="exterior" style="position: relative; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm); aspect-ratio: 4/3; background-color: var(--border-light);">
-            <img src="/assets/images/exterior/ban-cong-cay-lon-ghe-sat-fairys-house-hue-01.jpg" alt="Ban c&#244;ng th&#432;&#7903;ng th&#7913;c tr&#224; chi&#7873;u" style="width: 100%; height: 100%; object-fit: cover;" class="gallery-item-img" loading="lazy" decoding="async">
+            <img src="/assets/images/exterior/ban-cong-cay-lon-ghe-sat-fairys-house-hue-01.jpg" srcset="/assets/images/optimized/gallery/ban-cong-cay-lon-ghe-sat-fairys-house-hue-01-640.webp 640w" sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1199px) calc((100vw - 4rem) / 2), 320px" alt="Ban c&#244;ng th&#432;&#7903;ng th&#7913;c tr&#224; chi&#7873;u" style="width: 100%; height: 100%; object-fit: cover;" class="gallery-item-img" loading="lazy" decoding="async">
             <div class="gallery-item-overlay" style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); padding: 1rem; color: #FFFFFF; text-align: left;">
               <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.85; font-family: var(--font-sans);">Kh&#244;ng gian b&#234;n ngo&#224;i</span>
               <p style="color: #FFFFFF; margin: 0.2rem 0 0; font-size: 1rem; font-family: var(--font-serif); font-weight: 600;">Ban c&#244;ng th&#432;&#7903;ng tr&#224; chi&#7873;u</p>
@@ -776,28 +782,28 @@
             </div>
           </div>
           <div class="gallery-item-wrapper" data-category="rooms" style="position: relative; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm); aspect-ratio: 4/3; background-color: var(--border-light);">
-            <img src="/assets/images/rooms/598987563_122138934404980959_1080324564919577105_n.jpg" alt="Ph&#242;ng gia &#273;&#236;nh ba gi&#432;&#7901;ng" style="width: 100%; height: 100%; object-fit: cover;" class="gallery-item-img" loading="lazy" decoding="async">
+            <img src="/assets/images/rooms/598987563_122138934404980959_1080324564919577105_n.jpg" srcset="/assets/images/optimized/gallery/598987563_122138934404980959_1080324564919577105_n-640.webp 640w" sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1199px) calc((100vw - 4rem) / 2), 320px" alt="Ph&#242;ng gia &#273;&#236;nh ba gi&#432;&#7901;ng" style="width: 100%; height: 100%; object-fit: cover;" class="gallery-item-img" loading="lazy" decoding="async">
             <div class="gallery-item-overlay" style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); padding: 1rem; color: #FFFFFF; text-align: left;">
               <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.85; font-family: var(--font-sans);">H&#236;nh &#7843;nh b&#234;n trong ph&#242;ng</span>
               <p style="color: #FFFFFF; margin: 0.2rem 0 0; font-size: 1rem; font-family: var(--font-serif); font-weight: 600;">Ph&#242;ng gia &#273;&#236;nh ba gi&#432;&#7901;ng</p>
             </div>
           </div>
           <div class="gallery-item-wrapper" data-category="rooms" style="position: relative; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm); aspect-ratio: 4/3; background-color: var(--border-light);">
-            <img src="/assets/images/rooms/599549726_122138934344980959_371873709730164694_n.jpg" alt="N&#7897;i th&#7845;t g&#7895; &#7845;m &#225;p" style="width: 100%; height: 100%; object-fit: cover;" class="gallery-item-img" loading="lazy" decoding="async">
+            <img src="/assets/images/rooms/599549726_122138934344980959_371873709730164694_n.jpg" srcset="/assets/images/optimized/gallery/599549726_122138934344980959_371873709730164694_n-640.webp 640w" sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1199px) calc((100vw - 4rem) / 2), 320px" alt="N&#7897;i th&#7845;t g&#7895; &#7845;m &#225;p" style="width: 100%; height: 100%; object-fit: cover;" class="gallery-item-img" loading="lazy" decoding="async">
             <div class="gallery-item-overlay" style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); padding: 1rem; color: #FFFFFF; text-align: left;">
               <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.85; font-family: var(--font-sans);">H&#236;nh &#7843;nh b&#234;n trong ph&#242;ng</span>
               <p style="color: #FFFFFF; margin: 0.2rem 0 0; font-size: 1rem; font-family: var(--font-serif); font-weight: 600;">N&#7897;i th&#7845;t g&#7895; &#7845;m &#225;p</p>
             </div>
           </div>
           <div class="gallery-item-wrapper" data-category="rooms" style="position: relative; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm); aspect-ratio: 4/3; background-color: var(--border-light);">
-            <img src="/organized-images/04-rooms/phongtam1.jpg" alt="Phòng tắm sạch sẽ với khu vực lavabo" style="width: 100%; height: 100%; object-fit: cover;" class="gallery-item-img" loading="lazy" decoding="async">
+            <img src="/organized-images/04-rooms/phongtam1.jpg" srcset="/assets/images/optimized/gallery/phongtam1-640.webp 640w" sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1199px) calc((100vw - 4rem) / 2), 320px" alt="Phòng tắm sạch sẽ với khu vực lavabo" style="width: 100%; height: 100%; object-fit: cover;" class="gallery-item-img" loading="lazy" decoding="async">
             <div class="gallery-item-overlay" style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); padding: 1rem; color: #FFFFFF; text-align: left;">
               <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.85; font-family: var(--font-sans);">Hình ảnh bên trong phòng</span>
               <p style="color: #FFFFFF; margin: 0.2rem 0 0; font-size: 1rem; font-family: var(--font-serif); font-weight: 600;">Lavabo phòng tắm sáng sạch</p>
             </div>
           </div>
           <div class="gallery-item-wrapper" data-category="rooms" style="position: relative; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm); aspect-ratio: 4/3; background-color: var(--border-light);">
-            <img src="/organized-images/04-rooms/phongtam2.jpg" alt="Phòng tắm khép kín sạch sẽ và hiện đại" style="width: 100%; height: 100%; object-fit: cover;" class="gallery-item-img" loading="lazy" decoding="async">
+            <img src="/organized-images/04-rooms/phongtam2.jpg" srcset="/assets/images/optimized/gallery/phongtam2-640.webp 640w" sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1199px) calc((100vw - 4rem) / 2), 320px" alt="Phòng tắm khép kín sạch sẽ và hiện đại" style="width: 100%; height: 100%; object-fit: cover;" class="gallery-item-img" loading="lazy" decoding="async">
             <div class="gallery-item-overlay" style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); padding: 1rem; color: #FFFFFF; text-align: left;">
               <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.85; font-family: var(--font-sans);">Hình ảnh bên trong phòng</span>
               <p style="color: #FFFFFF; margin: 0.2rem 0 0; font-size: 1rem; font-family: var(--font-serif); font-weight: 600;">Phòng tắm khép kín gọn gàng</p>
@@ -832,7 +838,7 @@
             <h3 class="map-info__main-title text-primary" style="margin-bottom: 1rem;">Khoảng cách tới các điểm du lịch tiêu biểu:</h3>
             <ul class="map-info__list">
               <li class="map-info__item">
-                <div class="map-info__title">Cung An Định:</div>
+                <div class="map-info__title"><a href="/bai-viet/dia-diem-du-lich-gan-fairys-house-hue.html" class="text-link">Cung An Định</a>:</div>
                 <div class="map-info__val">Chỉ khoảng 3 phút đi xe (1.2 km).</div>
               </li>
               <li class="map-info__item">
@@ -1109,21 +1115,6 @@
 
   <!-- Main Controller Library -->
   <script type="module" src="/assets/js/main.js"></script>
-
-  <!-- Conversion Tracking: gắn GTM event khi click CTA có data-conversion -->
-  <script>
-    (function () {
-      document.addEventListener('click', function (e) {
-        var el = e.target.closest('[data-conversion]');
-        if (!el) return;
-        var action = el.getAttribute('data-conversion');
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({ event: 'cta_click', cta_type: action });
-        // Nếu đã gắn Google Ads tag thực tế, uncomment dòng dưới:
-        // if (typeof gtag === 'function') gtag('event', 'conversion', { send_to: 'AW-XXXXXXXXX/YYYYYYY' });
-      });
-    })();
-  </script>
 
   <script>
     document.addEventListener('DOMContentLoaded', function() {

@@ -23,9 +23,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ăn gì ở Huế? 10 quán ngon nên thử khi lưu trú tại Fairy’s House">
   <meta name="twitter:description" content="Gợi ý 10 quán ăn ngon ở Huế, từ bún bò, cơm hến, bánh bèo nậm lọc đến chè Huế và món chay, phù hợp cho khách lưu trú tại Fairy’s House Huế.">
-  <meta name="twitter:image" content="https://www.fairyshousehue.com/assets/images/09-blog-hue/an-gi-o-hue.webp">
+  <meta name="twitter:image" content="https://www.fairyshousehue.com/assets/images/og-image.jpg">
 
   <!-- Style Sheets -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..700&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;display=swap">
   <link rel="stylesheet" href="/assets/css/style.css">
 
   <style>
@@ -89,7 +92,7 @@
       margin-bottom: 1.5rem;
     }
     .article-content a {
-      color: var(--color-secondary);
+      color: var(--color-secondary-deep);
       text-decoration: underline;
       font-weight: 500;
     }
@@ -127,7 +130,7 @@
     .place-card__number {
       font-size: 1.5rem;
       font-weight: 700;
-      color: var(--color-secondary);
+      color: var(--color-secondary-deep);
       font-family: var(--font-serif);
     }
     .place-card__title {
@@ -186,7 +189,7 @@
     "@type": "Article",
     "headline": "Ăn gì ở Huế? 10 quán ngon nên thử khi lưu trú tại Fairy’s House",
     "description": "Gợi ý 10 quán ăn ngon ở Huế, từ bún bò, cơm hến, bánh bèo nậm lọc đến chè Huế và món chay, phù hợp cho khách lưu trú tại Fairy’s House Huế.",
-    "image": "https://www.fairyshousehue.com/assets/images/09-blog-hue/an-gi-o-hue.webp",
+    "image": "https://www.fairyshousehue.com/assets/images/og-image.jpg",
     "author": {
       "@type": "Organization",
       "name": "Fairy’s House Huế"
@@ -209,6 +212,7 @@
   </script>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
 
   <!-- Sticky Header -->
   <header class="header">
@@ -228,7 +232,7 @@
           <li><a href="/index.html" class="nav-menu__link">Trang chủ</a></li>
           <li><a href="/gioi-thieu.html" class="nav-menu__link">Giới thiệu</a></li>
           <li><a href="/phong.html" class="nav-menu__link">Phòng nghỉ</a></li>
-          <li><a href="/cam-nang-hue.html" class="nav-menu__link nav-menu__link--active">Cẩm nang Huế</a></li>
+          <li><a href="/cam-nang-hue.html" class="nav-menu__link nav-menu__link--active" aria-current="true">Cẩm nang Huế</a></li>
           
           <li class="nav-menu__socials">
             <a href="https://www.facebook.com/profile.php?id=61579428786646" class="social-icon-link social-icon-link--facebook" target="_blank" rel="noopener noreferrer" title="Facebook - Fairy's House Huế">
@@ -251,7 +255,7 @@
     </div>
   </header>
 
-  <main class="container">
+  <main id="main-content" tabindex="-1" class="container">
     <article class="article-content">
       
       <!-- Article Header -->
@@ -274,7 +278,7 @@
       </header>
 
       <!-- Hero Image -->
-      <img src="/bai-viet/am-thuc-hue-5-1024x683.jpg" alt="Các món ăn ngon ở Huế gần Fairy’s House Huế" class="article-image" loading="lazy" decoding="async">
+      <img src="/assets/images/content/am-thuc-hue-5-1024.webp" srcset="/assets/images/content/am-thuc-hue-5-640.webp 640w, /assets/images/content/am-thuc-hue-5-1024.webp 1024w" sizes="(max-width: 767px) calc(100vw - 2rem), 800px" width="1024" height="683" alt="Các món ăn ngon ở Huế gần Fairy’s House Huế" class="article-image" loading="lazy" decoding="async">
 
       <!-- Article Body -->
       <div class="article-body">
@@ -509,7 +513,7 @@
       <span class="floating-cta__text">Gọi điện</span>
     </a>
 
-    <a href="http://zalo.me/84971045045" class="floating-cta__btn floating-cta__btn--zalo" target="_blank" rel="noopener noreferrer" style="background-color: #0068FF;" aria-label="Nhắn tin qua Zalo">
+    <a href="http://zalo.me/84971045045" class="floating-cta__btn floating-cta__btn--zalo" target="_blank" rel="noopener noreferrer" style="background-color: #0068FF; color: #FFFFFF;" aria-label="Nhắn tin qua Zalo">
       <span class="floating-cta__text">Zalo</span>
     </a>
 

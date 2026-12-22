@@ -3,6 +3,10 @@
  * Handcrafted, robust vanilla JS with zero external dependencies.
  */
 
+import '../css/consent.css';
+import './consent.js';
+import './cta-tracking.js';
+
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.events-list').forEach((list, listIndex) => {
     const track = list.querySelector('.events-track');
@@ -232,6 +236,34 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.add('page-home');
   }
 
+  const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Lets a non-button element be reached and activated from the keyboard
+  const makeKeyboardButton = (el, label) => {
+    el.setAttribute('role', 'button');
+    el.setAttribute('tabindex', '0');
+    if (label) el.setAttribute('aria-label', label);
+    el.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      el.click();
+    });
+  };
+
+  // Guest reviews: the inline script duplicates every card for the former marquee.
+  // The track is now scrolled by the visitor, so drop the duplicated half.
+  const reviewTrack = document.getElementById('testimonialSlidesContainer');
+  if (reviewTrack) {
+    const slides = Array.from(reviewTrack.querySelectorAll('.testimonial-slide'));
+    const half = slides.length / 2;
+    if (Number.isInteger(half) && half > 0 && slides.slice(0, half).every((slide, i) => slide.isEqualNode(slides[half + i]))) {
+      slides.slice(half).forEach(slide => slide.remove());
+    }
+    reviewTrack.setAttribute('role', 'region');
+    reviewTrack.setAttribute('tabindex', '0');
+    reviewTrack.setAttribute('aria-label', window.location.pathname.includes('/en/') ? 'Guest reviews, scroll sideways' : 'Đánh giá của khách, cuộn ngang để xem');
+  }
+
   // 1. Mobile Menu Open/Close Toggle
   const menuToggle = document.getElementById('menu-toggle');
   const navMenu = document.getElementById('nav-menu');
@@ -300,10 +332,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (galleryMain && galleryThumbs.length > 0) {
     galleryThumbs.forEach(thumb => {
+      makeKeyboardButton(thumb);
+      thumb.setAttribute('aria-pressed', String(thumb.classList.contains('room-gallery__thumb--active')));
       thumb.addEventListener('click', () => {
         // Toggle active thumbnail styling
-        galleryThumbs.forEach(t => t.classList.remove('room-gallery__thumb--active'));
+        galleryThumbs.forEach(t => {
+          t.classList.remove('room-gallery__thumb--active');
+          t.setAttribute('aria-pressed', 'false');
+        });
         thumb.classList.add('room-gallery__thumb--active');
+        thumb.setAttribute('aria-pressed', 'true');
 
         // Transition main image cleanly (fade effect)
         const newSrc = thumb.getAttribute('data-large-img');
@@ -353,7 +391,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         btn.classList.add('active');
         btn.setAttribute('aria-pressed', 'true');
-        btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+        btn.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest', inline: 'nearest' });
 
         const selectedCategory = btn.getAttribute('data-category');
 
@@ -436,63 +474,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const lonDiff = Math.abs(data.longitude - HUE_WEATHER_LOCATION.longitude);
 
     return latDiff <= 0.25 && lonDiff <= 0.25;
-  }
-
-  function getFallbackData() {
-    const now = new Date();
-    const month = now.getMonth();
-    let temp, humidity, wind, code;
-    
-    // Season-based temperatures & codes for Hue City
-    if (month >= 4 && month <= 8) { // Hot dry season
-      temp = 31 + Math.floor(Math.random() * 5); 
-      humidity = 65 + Math.floor(Math.random() * 10);
-      wind = 6 + Math.floor(Math.random() * 8);
-      code = Math.random() > 0.4 ? 0 : 2; 
-    } else if (month >= 9 && month <= 10) { // Heavy rain transition
-      temp = 24 + Math.floor(Math.random() * 4);
-      humidity = 88 + Math.floor(Math.random() * 8);
-      wind = 12 + Math.floor(Math.random() * 12);
-      code = 80; 
-    } else if (month === 11 || month <= 1) { // Winter chill & drizzle
-      temp = 18 + Math.floor(Math.random() * 5);
-      humidity = 82 + Math.floor(Math.random() * 12);
-      wind = 8 + Math.floor(Math.random() * 8);
-      code = 3; 
-    } else { // Spring / Mild
-      temp = 25 + Math.floor(Math.random() * 4);
-      humidity = 72 + Math.floor(Math.random() * 12);
-      wind = 5 + Math.floor(Math.random() * 6);
-      code = 1; 
-    }
-    
-    // Mock daily forecast
-    const daily = {
-      time: [],
-      weather_code: [],
-      temperature_2m_max: [],
-      temperature_2m_min: []
-    };
-    
-    for (let i = 1; i <= 5; i++) {
-      const fDate = new Date();
-      fDate.setDate(fDate.getDate() + i);
-      daily.time.push(fDate.toISOString().split('T')[0]);
-      daily.weather_code.push([0, 1, 2, 3, 61, 80][Math.floor(Math.random() * 6)]);
-      daily.temperature_2m_max.push(temp + (Math.random() > 0.5 ? 1 : -1) * Math.floor(Math.random() * 2));
-      daily.temperature_2m_min.push(temp - 6 - Math.floor(Math.random() * 2));
-    }
-    
-    return {
-      current: {
-        temperature_2m: temp,
-        relative_humidity_2m: humidity,
-        apparent_temperature: temp + 2,
-        weather_code: code,
-        wind_speed_10m: wind
-      },
-      daily: daily
-    };
   }
 
   function getUpcomingEventTickerItems(isEn) {
@@ -646,9 +627,13 @@ document.addEventListener('DOMContentLoaded', () => {
           updateHeaderWeatherTicker(data);
         })
         .catch(err => {
-          console.warn('Weather fallback logic triggered:', err);
-          const fallback = getFallbackData();
-          updateHeaderWeatherTicker(fallback);
+          // Never show made-up numbers: say that live weather is unavailable.
+          console.warn('Weather unavailable:', err);
+          const ticker = document.querySelector('.weather-ticker');
+          if (!ticker) return;
+          renderHeaderTicker(ticker, window.location.pathname.includes('/en/')
+            ? 'Live Hue weather is unavailable right now'
+            : 'Tạm thời chưa cập nhật được thời tiết Huế');
         });
     };
 
@@ -741,7 +726,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Create the button dynamically
     const scrollBtn = document.createElement('button');
     scrollBtn.className = 'scroll-to-top';
-    scrollBtn.setAttribute('aria-label', 'Scroll to top');
+    scrollBtn.setAttribute('aria-label', window.location.pathname.includes('/en/') ? 'Scroll to top' : 'Cuộn lên đầu trang');
     scrollBtn.setAttribute('title', window.location.pathname.includes('/en/') ? 'Scroll to top' : 'Cuộn lên đầu trang');
     
     // Inject clean SVG arrow up icon
@@ -778,7 +763,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // Fallback if behavior: 'smooth' is poorly handled or slow
       window.scrollTo({
         top: 0,
-        behavior: 'smooth'
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth'
       });
     });
   };
@@ -855,6 +840,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // State Variables
     let activeImages = [];
     let currentIndex = 0;
+    let returnFocusTo = null;
     
     let currentScale = 1;
     let offsetX = 0;
@@ -1052,15 +1038,19 @@ document.addEventListener('DOMContentLoaded', () => {
       activeImages = images;
       if (activeImages.length === 0) return;
       
+      returnFocusTo = document.activeElement;
       lightbox.classList.add('active');
       document.body.style.overflow = 'hidden'; // freezes background page bounds
       loadImage(startIndex);
+      closeBtn.focus();
     };
 
     // Close Lightbox
     const closeLightbox = () => {
       lightbox.classList.remove('active');
       document.body.style.overflow = ''; // releases background bounds
+      if (returnFocusTo && returnFocusTo !== document.body) returnFocusTo.focus({ preventScroll: true });
+      returnFocusTo = null;
       
       // Delay reset for transition finish
       setTimeout(() => {
@@ -1098,6 +1088,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Add click handler to home bento items
       document.querySelectorAll('.gallery-item-wrapper').forEach(wrapper => {
+        const photoAlt = wrapper.querySelector('img')?.getAttribute('alt') || '';
+        makeKeyboardButton(wrapper, `${window.location.pathname.includes('/en/') ? 'View photo' : 'Xem ảnh'}: ${photoAlt}`);
         wrapper.addEventListener('click', (e) => {
           e.preventDefault();
           
@@ -1115,6 +1107,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const roomMainImg = document.getElementById('gallery-main');
       if (roomMainImg) {
         roomMainImg.style.cursor = 'zoom-in';
+        makeKeyboardButton(roomMainImg);
         roomMainImg.addEventListener('click', (e) => {
           e.preventDefault();
           const thumbs = Array.from(document.querySelectorAll('.room-gallery__thumb'));
@@ -1144,6 +1137,20 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!lightbox.classList.contains('active')) return;
       
       switch (e.key) {
+        case 'Tab': {
+          // Keep keyboard focus inside the open dialog
+          const controls = Array.from(lightbox.querySelectorAll('button')).filter(btn => btn.offsetParent !== null);
+          const first = controls[0];
+          const last = controls[controls.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+          break;
+        }
         case 'Escape':
           closeLightbox();
           break;
@@ -1196,6 +1203,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 10. Image Slideshows
   const initSliders = () => {
     const sliders = document.querySelectorAll('.exterior-slider, .image-slider');
+    if (prefersReducedMotion()) return;
     sliders.forEach((slider, index) => {
       const images = slider.querySelectorAll('.slider-image');
       if (images.length <= 1) return;

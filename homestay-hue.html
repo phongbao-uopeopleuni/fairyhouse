@@ -33,6 +33,9 @@
   <!-- Google Tag Manager — thay GTM-XXXXXXX bằng ID thật khi có -->
   <!-- <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-XXXXXXX');</script> -->
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..700&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;display=swap">
   <link rel="stylesheet" href="/assets/css/style.css">
 
   <!-- Structured Data: LodgingBusiness -->
@@ -116,6 +119,7 @@
   </script>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
 
   <!-- Sticky Header -->
   <header class="header">
@@ -150,7 +154,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
 
     <!-- Hero / H1 Section -->
     <section class="section" style="padding-top: 3rem; padding-bottom: 2rem; background: linear-gradient(135deg, var(--color-bg-alt) 0%, #fff 100%);">
@@ -164,7 +168,7 @@
         </p>
 
         <!-- CTA nổi bật đầu trang -->
-        <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; justify-content: center;">
+        <div data-cta-placement="hero" style="display: flex; flex-wrap: wrap; gap: 0.85rem; justify-content: center;">
           <a href="http://zalo.me/84971045045" class="btn btn--primary" data-conversion="zalo" target="_blank" rel="noopener noreferrer" style="min-width: 190px;">
             💬 Nhắn Zalo kiểm tra phòng trống
           </a>
@@ -182,15 +186,15 @@
     <section style="background: #f8f5f0; padding: 1.5rem 0;">
       <div class="container">
         <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem;">
-          <img src="/assets/images/exterior/mat-tien-fairys-house-hue-01.jpg"
+          <img src="/assets/images/content/mat-tien-1200.webp" srcset="/assets/images/content/mat-tien-640.webp 640w, /assets/images/content/mat-tien-1200.webp 1200w" sizes="(max-width: 767px) calc(100vw - 2rem), 400px"
                alt="Mặt tiền Fairy House Huế homestay ở Huế"
                width="480" height="360" loading="lazy" decoding="async"
                style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px;">
-          <img src="/assets/images/rooms/phong-doi-cua-so-rem-fairys-house-hue-02.jpg"
+          <img src="/assets/images/content/king-1-cua-so-1200.webp" srcset="/assets/images/content/king-1-cua-so-640.webp 640w, /assets/images/content/king-1-cua-so-1200.webp 1200w" sizes="(max-width: 767px) calc(100vw - 2rem), 400px"
                alt="Phòng nghỉ tại homestay Huế Fairy House"
                width="480" height="360" loading="lazy" decoding="async"
                style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px;">
-          <img src="/assets/images/rooms/phong-gia-dinh-phong-cach-nhat-fairys-house-hue-01.jpg"
+          <img src="/assets/images/content/super-king-1-1200.webp" srcset="/assets/images/content/super-king-1-640.webp 640w, /assets/images/content/super-king-1-1200.webp 1200w" sizes="(max-width: 767px) calc(100vw - 2rem), 400px"
                alt="Phòng gia đình phong cách Nhật tại Fairy House Huế"
                width="480" height="360" loading="lazy" decoding="async"
                style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px;">
@@ -213,7 +217,7 @@
           </div>
           <div class="feature-box">
             <h3 class="feature-box__title">📍 Vị trí đi đâu cũng gần</h3>
-            <p class="feature-box__desc">Cách Đại Nội Huế 2,5km, chợ Đông Ba 2km, phố đi bộ Nguyễn Đình Chiểu 1km. Đặt xe công nghệ hoặc thuê xe máy 5 phút là đến mọi điểm tham quan.</p>
+            <p class="feature-box__desc">Cách Đại Nội Huế 2,5km, chợ Đông Ba 2km, phố đi bộ Nguyễn Đình Chiểu 1km. Đặt xe công nghệ hoặc thuê xe máy 5 phút là đến <a href="/bai-viet/dia-diem-du-lich-gan-fairys-house-hue.html" class="text-link">các điểm tham quan</a>.</p>
           </div>
           <div class="feature-box">
             <h3 class="feature-box__title">💰 Giá tốt, đặt trực tiếp không qua trung gian</h3>
@@ -231,12 +235,12 @@
           <div class="feature-box" style="text-align: center;">
             <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">👫</div>
             <h3 class="feature-box__title">Cặp đôi & vợ chồng</h3>
-            <p class="feature-box__desc">Phòng King 1 có ban công, sofa đọc sách và view cây xanh — không gian lãng mạn riêng tư cho chuyến nghỉ dưỡng tại Huế.</p>
+            <p class="feature-box__desc"><a href="/phong/phong-doi-am-cung.html" class="text-link">Phòng King 1</a> có ban công, sofa đọc sách và view cây xanh — không gian lãng mạn riêng tư cho chuyến nghỉ dưỡng tại Huế.</p>
           </div>
           <div class="feature-box" style="text-align: center;">
             <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">👨‍👩‍👧‍👦</div>
             <h3 class="feature-box__title">Gia đình có trẻ nhỏ</h3>
-            <p class="feature-box__desc">Phòng Super King rộng 2,2m × 2m chứa được 2 người lớn + 2 trẻ em. Không gian yên tĩnh, an toàn và không có bậc thang nguy hiểm.</p>
+            <p class="feature-box__desc"><a href="/phong.html" class="text-link">Phòng Super King</a> có giường 2,2m × 2m, phù hợp cho 2 người lớn + 2 trẻ em dưới 6 tuổi. Không gian yên tĩnh để cả nhà nghỉ ngơi.</p>
           </div>
           <div class="feature-box" style="text-align: center;">
             <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">🎒</div>
@@ -448,19 +452,6 @@
   </nav>
 
   <script type="module" src="/assets/js/main.js"></script>
-
-  <!-- Conversion Tracking -->
-  <script>
-    (function () {
-      document.addEventListener('click', function (e) {
-        var el = e.target.closest('[data-conversion]');
-        if (!el) return;
-        var action = el.getAttribute('data-conversion');
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({ event: 'cta_click', cta_type: action });
-      });
-    })();
-  </script>
 
 </body>
 </html>

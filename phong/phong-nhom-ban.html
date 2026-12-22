@@ -12,6 +12,8 @@
   <meta name="robots" content="index, follow">
   
   <link rel="canonical" href="https://www.fairyshousehue.com/phong/phong-nhom-ban.html">
+  <link rel="alternate" hreflang="vi" href="https://www.fairyshousehue.com/phong/phong-nhom-ban.html">
+  <link rel="alternate" hreflang="en" href="https://www.fairyshousehue.com/en/phong/phong-nhom-ban.html">
   <link rel="icon" type="image/png" href="/assets/images/optimized/favicon-96.png">
 
   <!-- Open Graph -->
@@ -22,9 +24,13 @@
   <meta property="og:image" content="https://www.fairyshousehue.com/assets/images/og-image.jpg">
 
   <!-- Style Sheets -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..700&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;display=swap">
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
 
     <!-- Sticky Header -->
   <header class="header">
@@ -43,7 +49,7 @@
         <ul class="nav-menu" id="nav-menu">
           <li><a href="/index.html" class="nav-menu__link">Trang chủ</a></li>
           <li><a href="/gioi-thieu.html" class="nav-menu__link">Giới thiệu</a></li>
-          <li><a href="/phong.html" class="nav-menu__link nav-menu__link--active">Phòng nghỉ</a></li>
+          <li><a href="/phong.html" class="nav-menu__link nav-menu__link--active" aria-current="true">Phòng nghỉ</a></li>
           <li><a href="/cam-nang-hue.html" class="nav-menu__link">Cẩm nang Huế</a></li>
           
           <li class="nav-menu__socials">
@@ -69,7 +75,7 @@
     </div>
   </header>
 
-  <main class="container">
+  <main id="main-content" tabindex="-1" class="container">
     
     <!-- Room details header -->
     <div class="room-header">
@@ -87,22 +93,25 @@
     <div class="room-gallery">
       <div class="room-gallery__main">
         <img 
-          src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=1200&h=675&q=80" 
-          alt="Không gian Phòng Phong cách Nhật Super King 2 tại Fairy's House Huế" 
+          src="/assets/images/content/super-king-2-1600.webp" 
+          alt="Phòng Phong cách Nhật Super King 2 với bục gỗ và tường xanh mint" 
+          width="1600" 
+          height="1067" 
+          fetchpriority="high" 
           id="gallery-main"
           referrerPolicy="no-referrer"
           style="transition: opacity 0.15s ease-in-out;"
         >
       </div>
       <div class="room-gallery__grid">
-        <div class="room-gallery__thumb room-gallery__thumb--active" data-large-img="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=1200&h=675&q=80">
-          <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=150&h=110&q=80" alt="Bố trí nghỉ ngơi ấm cúng của Phòng Phong cách Nhật Super King 2" referrerPolicy="no-referrer">
+        <div class="room-gallery__thumb room-gallery__thumb--active" data-large-img="/assets/images/content/super-king-2-1600.webp">
+          <img src="/assets/images/content/super-king-2-640.webp" alt="Phòng Phong cách Nhật Super King 2 với bục gỗ và tường xanh mint" referrerPolicy="no-referrer">
         </div>
-        <div class="room-gallery__thumb" data-large-img="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&h=675&q=80">
-          <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=150&h=110&q=80" alt="Bộ bàn uống nước gỗ tự nhiên mộc mạc" loading="lazy" decoding="async" referrerPolicy="no-referrer">
+        <div class="room-gallery__thumb" data-large-img="/assets/images/content/ban-tra-1600.webp">
+          <img src="/assets/images/content/ban-tra-640.webp" alt="Bàn trà thấp và đệm ngồi kiểu Nhật tại Fairy's House Huế" loading="lazy" decoding="async" referrerPolicy="no-referrer">
         </div>
-        <div class="room-gallery__thumb" data-large-img="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=1200&h=675&q=80">
-          <img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=150&h=110&q=80" alt="Gian vệ sinh tiện lợi riêng khí" loading="lazy" decoding="async" referrerPolicy="no-referrer">
+        <div class="room-gallery__thumb" data-large-img="/assets/images/content/khay-tra-1600.webp">
+          <img src="/assets/images/content/khay-tra-640.webp" alt="Khay nước uống, trà và cà phê tại Fairy's House Huế" loading="lazy" decoding="async" referrerPolicy="no-referrer">
         </div>
       </div>
     </div>
@@ -153,10 +162,10 @@
           
           <div class="booking-widget__ctas">
             <a href="http://zalo.me/84971045045" target="_blank" rel="noopener noreferrer" class="booking-widget__btn booking-widget__btn--main" style="background-color: var(--color-primary);">
-              Gần kết đặt phòng qua Zalo
+              Đặt phòng qua Zalo
             </a>
             <a href="tel:0971045045" class="booking-widget__btn booking-widget__btn--sub">
-              Gọi đăt: 0971 045 045
+              Gọi đặt: 0971 045 045
             </a>
           </div>
           
