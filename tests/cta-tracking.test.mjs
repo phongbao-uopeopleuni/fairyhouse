@@ -15,9 +15,9 @@ function setup({ consent, gpc, lang = 'vi' } = {}) {
     },
   };
   initCtaTracking(win);
-  const fire = (href, { type = 'click', button = 0, at = 0, container = null } = {}) => {
+  const fire = (href, { type = 'click', button = 0, at = 0, container = null, conversion = null } = {}) => {
     const link = {
-      getAttribute: (name) => name === 'href' ? href : null,
+      getAttribute: (name) => name === 'href' ? href : name === 'data-conversion' ? conversion : null,
       closest: (selector) => (selector === 'a[href]' ? link : selector === container ? {} : null),
     };
     handlers[type]({ type, button, timeStamp: at, target: link });
@@ -165,4 +165,26 @@ test('denied, localhost and preview never load Google script', () => {
     assert.equal(scripts.length, 0);
     assert.equal(win.gtag, undefined);
   }
+});
+
+
+test('one GA event for every requested CTA channel after consent', () => {
+  const {win, fire} = setup({consent: 'granted'});
+  const calls = [];
+  win.gtag = (...args) => calls.push(args);
+  const cases = [
+    ['/phong.html', 'booking_cta', 'booking'],
+    ['tel:0971045045', null, 'phone'],
+    [ZALO, 'booking_cta', 'zalo'],
+    ['https://m.me/61579428786646', null, 'messenger'],
+    ['https://www.google.com/maps/dir/?api=1&destination=16.4540514,107.5967128', null, 'directions'],
+  ];
+  cases.forEach(([href, conversion, channel], index) => {
+    fire(href, {conversion, at: index * 2000});
+    assert.equal(calls.length, index + 1);
+    assert.deepEqual(calls[index], ['event', 'cta_click', {cta_channel: channel, cta_placement: 'content', page_language: 'vi'}]);
+  });
+  win.fairyConsent = {analytics: 'denied'};
+  cases.forEach(([href, conversion], index) => fire(href, {conversion, at: 20000 + index * 2000}));
+  assert.equal(calls.length, cases.length);
 });
