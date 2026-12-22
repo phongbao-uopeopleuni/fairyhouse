@@ -17,7 +17,7 @@ function setup({ consent, gpc, lang = 'vi' } = {}) {
   initCtaTracking(win);
   const fire = (href, { type = 'click', button = 0, at = 0, container = null } = {}) => {
     const link = {
-      getAttribute: () => href,
+      getAttribute: (name) => name === 'href' ? href : null,
       closest: (selector) => (selector === 'a[href]' ? link : selector === container ? {} : null),
     };
     handlers[type]({ type, button, timeStamp: at, target: link });
@@ -102,4 +102,67 @@ test('chưa có mã GA hợp lệ hoặc khách bật GPC thì không hỏi, kh�
   assert.doesNotThrow(() => initConsent({}, ''));
   assert.doesNotThrow(() => initConsent({}, 'GTM-XXXXXXX'));
   assert.doesNotThrow(() => initConsent({ navigator: { globalPrivacyControl: true } }, 'G-TEST'));
+});
+
+
+test('only explicit room-list booking CTA is counted', () => {
+  assert.equal(getChannel('/phong.html', 'booking_cta'), 'booking');
+  assert.equal(getChannel('/en/phong.html', 'booking_cta'), 'booking');
+  assert.equal(getChannel('/phong.html'), null);
+  assert.equal(getChannel('https://example.com/phong.html', 'booking_cta'), null);
+  assert.equal(getChannel(ZALO, 'booking_cta'), 'zalo');
+  assert.equal(getChannel('https://www.google.com/maps/dir/?api=1&destination=16.4540514,107.5967128'), 'directions');
+});
+
+function consentHarness(hostname, initial) {
+  let stored = initial ? JSON.stringify({analytics: initial, at: Date.now()}) : null;
+  const children = [];
+  const scripts = [];
+  const footer = createElement('p');
+  function createElement(tag) {
+    return {tag, children: [], style: {}, listeners: {},
+      append(...items) { this.children.push(...items); },
+      setAttribute() {}, addEventListener(event, fn) { this.listeners[event] = fn; },
+      remove() {}, querySelector() { return {focus() {}}; }, focus() {},
+    };
+  }
+  const win = {navigator: {}, location: {hostname}, innerWidth: 1000,
+    localStorage: {getItem: () => stored, setItem: (_, value) => { stored = value; }},
+    addEventListener() {}, removeEventListener() {},
+    document: {documentElement: {lang: 'en'}, cookie: '', createElement,
+      head: {append: node => scripts.push(node)},
+      body: {append: node => children.push(node)},
+      querySelector: selector => selector === '.footer-privacy' ? footer : null,
+    },
+  };
+  const choose = index => children.at(-1).children[1].children[index].listeners.click();
+  const reopen = () => footer.children.at(-1).listeners.click();
+  return {win, scripts, choose, reopen};
+}
+
+test('production host: no tag before consent, once after grant, revoke and regrant', () => {
+  const {win, scripts, choose, reopen} = consentHarness('www.fairyshousehue.com');
+  initConsent(win, 'G-TEST');
+  assert.equal(scripts.length, 0);
+  assert.equal(win.gtag, undefined);
+  choose(1);
+  assert.equal(scripts.length, 1);
+  assert.equal(scripts[0].src, 'https://www.googletagmanager.com/gtag/js?id=G-TEST');
+  assert.equal(win.dataLayer.filter(row => row[0] === 'config').length, 1);
+  reopen(); choose(0);
+  assert.equal(win.fairyConsent.analytics, 'denied');
+  assert.equal(win['ga-disable-G-TEST'], true);
+  reopen(); choose(1);
+  assert.equal(win['ga-disable-G-TEST'], false);
+  assert.equal(scripts.length, 1);
+  assert.equal(win.dataLayer.filter(row => row[0] === 'config').length, 1);
+});
+
+test('denied, localhost and preview never load Google script', () => {
+  for (const [host, choice] of [['www.fairyshousehue.com','denied'], ['localhost','granted'], ['preview.vercel.app','granted']]) {
+    const {win,scripts} = consentHarness(host, choice);
+    initConsent(win, 'G-TEST');
+    assert.equal(scripts.length, 0);
+    assert.equal(win.gtag, undefined);
+  }
 });
