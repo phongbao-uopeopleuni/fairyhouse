@@ -3,6 +3,8 @@
  * Handcrafted, robust vanilla JS with zero external dependencies.
  */
 
+import '../css/consent.css';
+import './consent.js';
 import './cta-tracking.js';
 
 document.addEventListener('DOMContentLoaded', () => {

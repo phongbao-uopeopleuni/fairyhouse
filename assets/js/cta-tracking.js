@@ -5,7 +5,8 @@
  *   và lượt bấm trước khi khách đồng ý không được lưu lại để gửi sau.
  * - Chỉ ghi ba nhãn cố định: kênh, vị trí, ngôn ngữ trang. Không ghi URL đích,
  *   chữ trên nút, số điện thoại hay bất kỳ thông tin nào của khách.
- * - Tệp này không gửi dữ liệu đi đâu, chỉ thêm vào window.dataLayer.
+ * - Tệp này không tự tải dịch vụ nào. Có gtag (xem consent.js) thì gửi qua gtag,
+ *   không thì chỉ thêm vào window.dataLayer trong trang.
  */
 
 const REPEAT_WINDOW_MS = 1000;
@@ -25,8 +26,10 @@ const PLACEMENTS = [
   ['floating', '.floating-cta'],
   ['header', '.header'],
   ['footer', '.footer'],
-  ['hero', '.hero__ctas'],
+  ['hero', '.hero__ctas, [data-cta-placement="hero"]'],
   ['room_widget', '.booking-widget__ctas'],
+  // Khối góp ý: gồm cả nút góp ý và nút liên hệ, không phải CTA hỏi phòng.
+  ['feedback', '.feedback-panel__secondary'],
   ['room_card', '.card__actions, .room-showcase__actions'],
 ];
 
@@ -63,13 +66,17 @@ export function initCtaTracking(win) {
     lastKey = key;
     lastTime = event.timeStamp;
 
-    win.dataLayer = win.dataLayer || [];
-    win.dataLayer.push({
-      event: 'cta_click',
+    const labels = {
       cta_channel: channel,
       cta_placement: placement,
       page_language: document.documentElement.lang === 'en' ? 'en' : 'vi',
-    });
+    };
+    if (win.gtag) {
+      win.gtag('event', 'cta_click', labels);
+      return;
+    }
+    win.dataLayer = win.dataLayer || [];
+    win.dataLayer.push({ event: 'cta_click', ...labels });
   };
 
   // Capture để không bị stopPropagation ở các thành phần khác chặn mất.

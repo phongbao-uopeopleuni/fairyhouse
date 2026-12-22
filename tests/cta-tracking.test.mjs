@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { getChannel, hasAnalyticsConsent, initCtaTracking } from '../assets/js/cta-tracking.js';
+import { initConsent } from '../assets/js/consent.js';
 
 function setup({ consent, gpc, lang = 'vi' } = {}) {
   const handlers = {};
@@ -83,4 +84,22 @@ test('chuột giữa được tính, chuột phải thì không', () => {
   assert.equal(win.dataLayer, undefined);
   fire(ZALO, { type: 'auxclick', button: 1 });
   assert.equal(win.dataLayer.length, 1);
+});
+
+test('có gtag thì gửi qua gtag, không đẩy thêm vào dataLayer', () => {
+  const { win, fire } = setup({ consent: 'granted' });
+  const calls = [];
+  win.gtag = (...args) => calls.push(args);
+  fire(ZALO, { container: '.feedback-panel__secondary' });
+  assert.deepEqual(calls, [['event', 'cta_click', {
+    cta_channel: 'zalo', cta_placement: 'feedback', page_language: 'vi',
+  }]]);
+  assert.equal(win.dataLayer, undefined);
+});
+
+test('chưa có mã GA hợp lệ hoặc khách bật GPC thì không hỏi, không tải gì', () => {
+  // Không có document: chạm vào DOM sẽ báo lỗi.
+  assert.doesNotThrow(() => initConsent({}, ''));
+  assert.doesNotThrow(() => initConsent({}, 'GTM-XXXXXXX'));
+  assert.doesNotThrow(() => initConsent({ navigator: { globalPrivacyControl: true } }, 'G-TEST'));
 });
