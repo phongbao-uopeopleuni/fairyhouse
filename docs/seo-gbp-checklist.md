@@ -2,11 +2,11 @@
 
 Tổng hợp từ bản nháp GĐ4 ngày 22/12. Chưa thao tác trên GBP, Search Console hay DNS.
 
-## Ba câu hỏi cần chủ cơ sở chốt
+## Xác nhận của chủ cơ sở (22/12/2026)
 
-1. Tên chính xác trên biển hiệu/giấy đăng ký: Fairy's House, Fairy's House Huế hay Fairy House Huế?
-2. Ghim Google Maps hiện tại (16.4540277, 107.5966546) có đúng cổng đón khách tại 19 Lương Văn Can, phường An Cựu, Huế không?
-3. Có chủ hoặc quản lý đón khách tại cơ sở trong giờ hoạt động không; có cho thuê nguyên căn tự nhận phòng không?
+1. Giữ tên thương hiệu homestay đang dùng trên website: Fairy’s House Huế. Tên pháp nhân công ty khác; không dùng tên pháp nhân thay cho thương hiệu trong hồ sơ GBP. Đối chiếu chính tả với biển hiệu thực tế trước khi chỉnh GBP.
+2. Chủ cơ sở xác nhận ghim Google Maps hiện tại là đúng để khách đến homestay (tọa độ tham chiếu 16.4540277, 107.5966546, tại 19 Lương Văn Can, phường An Cựu, Huế).
+3. Chủ/quản lý trực tiếp hỗ trợ khách tại cơ sở. Không suy diễn thành dịch vụ đưa đón sân bay, lễ tân 24/7 hoặc chính sách tự nhận phòng.
 
 ## Trước khi cập nhật hồ sơ
 
@@ -18,8 +18,8 @@ Tổng hợp từ bản nháp GĐ4 ngày 22/12. Chưa thao tác trên GBP, Searc
 ## Website và tín hiệu địa phương
 
 - [x] Lời mời đánh giá Google trung lập, VI và EN; không yêu cầu 5 sao, không chỉ xin khách hài lòng. Không thưởng đổi đánh giá.
-- [ ] Sau khi chủ chốt ghim: lấy mã nhúng đúng hồ sơ, so sánh CID dự kiến 4223342160177995335, cập nhật hasMap cùng ghim đã kiểm chứng. Đo lại tuyến tới An Định, Đông Ba, Tràng Tiền, Đại Nội, Ga Huế trước khi đồng bộ VI/EN và FAQ; không dùng số cũ lẫn số ước tính.
-- [ ] Sau khi chốt tên và địa chỉ: đồng bộ tên/địa chỉ/điện thoại trong metadata, JSON-LD (thêm bản EN nếu phù hợp), GBP, Facebook và danh bạ. Xác minh cách ghi địa giới, mã bưu chính, mô tả gần sông; không đổi dữ kiện dựa trên suy đoán. Sửa mô tả bậc thang/tầng sau khi có thông tin xác nhận.
+- [ ] Ghim đã được chủ xác nhận: lấy mã nhúng đúng hồ sơ, so sánh CID dự kiến 4223342160177995335, cập nhật hasMap cùng ghim đã kiểm chứng. Đo lại tuyến tới An Định, Đông Ba, Tràng Tiền, Đại Nội, Ga Huế trước khi đồng bộ VI/EN và FAQ; không dùng số cũ lẫn số ước tính.
+- [ ] Đối chiếu chính tả tên thương hiệu đã xác nhận và địa chỉ: đồng bộ tên/địa chỉ/điện thoại trong metadata, JSON-LD (thêm bản EN nếu phù hợp), GBP, Facebook và danh bạ. Xác minh cách ghi địa giới, mã bưu chính, mô tả gần sông; không đổi dữ kiện dựa trên suy đoán. Sửa mô tả bậc thang/tầng sau khi có thông tin xác nhận.
 - [ ] Rà nguồn từng lời khách; bỏ hoặc điều chỉnh nội dung không có bằng chứng. Không thêm Review/AggregateRating tự đánh giá cho chính homestay.
 - [ ] Xin đánh giá từ mọi khách bằng link/QR chính thức; phản hồi cả khen và chê. Đo lượt gọi/chỉ đường/click/hiển thị từ GBP và Search Console trước và sau cập nhật. Không cam kết thứ hạng.
 - [ ] Trước triển khai: kiểm tra Rich Results Test, liên kết, CTA, tên miền và tính nhất quán song ngữ. Giữ nguyên đặt phòng trực tiếp, không thêm form.
