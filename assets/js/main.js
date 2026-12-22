@@ -6,6 +6,7 @@
 import '../css/consent.css';
 import './consent.js';
 import './cta-tracking.js';
+import { initScrollReveal, initRoomGallery } from './motion.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.events-list').forEach((list, listIndex) => {
@@ -327,36 +328,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // 2. Interactive Room Gallery switcher
-  const galleryMain = document.getElementById('gallery-main');
-  const galleryThumbs = document.querySelectorAll('.room-gallery__thumb');
-
-  if (galleryMain && galleryThumbs.length > 0) {
-    galleryThumbs.forEach(thumb => {
-      makeKeyboardButton(thumb);
-      thumb.setAttribute('aria-pressed', String(thumb.classList.contains('room-gallery__thumb--active')));
-      thumb.addEventListener('click', () => {
-        // Toggle active thumbnail styling
-        galleryThumbs.forEach(t => {
-          t.classList.remove('room-gallery__thumb--active');
-          t.setAttribute('aria-pressed', 'false');
-        });
-        thumb.classList.add('room-gallery__thumb--active');
-        thumb.setAttribute('aria-pressed', 'true');
-
-        // Transition main image cleanly (fade effect)
-        const newSrc = thumb.getAttribute('data-large-img');
-        const altText = thumb.querySelector('img')?.getAttribute('alt') || '';
-        
-        galleryMain.style.opacity = '0.3';
-        
-        setTimeout(() => {
-          galleryMain.setAttribute('src', newSrc);
-          galleryMain.setAttribute('alt', altText);
-          galleryMain.style.opacity = '1';
-        }, 150);
-      });
-    });
-  }
+  initRoomGallery(window, makeKeyboardButton);
 
   // 3. Scroll Header shadow updates
   const header = document.querySelector('.header');
@@ -652,74 +624,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // 6. Modern Scroll Reveal Engine (IntersectionObserver)
-  const initScrollReveal = () => {
-    // Select elements to reveal
-    const revealSections = document.querySelectorAll('.about-block__img, .about-block__content, .map-embed, .map-info, .testimonial-slider-wrapper');
-    const revealStaggers = document.querySelectorAll('.grid-3 .card, .features-grid .feature-box, .about-block__list-item');
-
-    // Setup initial state dynamically so it degrades gracefully if JS is disabled
-    revealSections.forEach(el => {
-      if (!el.classList.contains('scroll-reveal')) {
-        el.classList.add('scroll-reveal');
-      }
-    });
-
-    revealStaggers.forEach((el) => {
-      if (!el.classList.contains('scroll-reveal-stagger')) {
-        el.classList.add('scroll-reveal-stagger');
-      }
-      
-      // Calculate delay based on index in parents to create cascading load effect
-      const siblings = Array.from(el.parentNode?.children || []);
-      const relativeIndex = siblings.indexOf(el);
-      if (relativeIndex >= 0) {
-        const delay = Math.min(relativeIndex * 150, 450); // caps at 450ms delay
-        el.style.transitionDelay = `${delay}ms`;
-      }
-    });
-
-    // IntersectionObserver setting up options
-    const observerOptions = {
-      root: null, // viewport
-      rootMargin: '0px 0px -8% 0px', // triggers slightly before entry to avoid awkward clipping
-      threshold: 0.15 // trigger when at least 15% is visible
-    };
-
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('reveal-active');
-          // Once animated, we don't need to observe it anymore (keeps scroll smooth)
-          observer.unobserve(entry.target);
-        }
-      });
-    }, observerOptions);
-
-    // Start observing elements
-    document.querySelectorAll('.scroll-reveal, .scroll-reveal-stagger').forEach(el => {
-      revealObserver.observe(el);
-    });
-
-    // Never let animation state permanently hide content on mobile browsers.
-    window.setTimeout(() => {
-      document.querySelectorAll('.scroll-reveal:not(.reveal-active), .scroll-reveal-stagger:not(.reveal-active)').forEach(el => {
-        el.classList.add('reveal-active');
-        revealObserver.unobserve(el);
-      });
-    }, 1800);
-  };
-
-  // Run the scroll reveal initializer
-  if ('IntersectionObserver' in window) {
-    initScrollReveal();
-  } else {
-    // Fail-safe fallback: instantly show all elements if observer is unsupported
-    document.querySelectorAll('.about-block__img, .about-block__content, .map-embed, .map-info, .testimonial-slider-wrapper').forEach(el => {
-      el.style.opacity = '1';
-      el.style.transform = 'none';
-    });
-  }
+  // 6. Scroll reveal
+  initScrollReveal(window);
 
   // 7. Interactive Scroll to Top Button (Dynamic Injection & Scrolling)
   const initScrollToTop = () => {
