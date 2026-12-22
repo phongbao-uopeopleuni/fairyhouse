@@ -16,9 +16,13 @@
   <link rel="icon" type="image/png" href="/assets/images/optimized/favicon-96.png">
 
   <!-- Style Sheets -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..700&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;display=swap">
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
 
     <!-- Sticky Header -->
   <header class="header">
@@ -37,7 +41,7 @@
         <ul class="nav-menu" id="nav-menu">
           <li><a href="/en/index.html" class="nav-menu__link">Home</a></li>
           <li><a href="/en/gioi-thieu.html" class="nav-menu__link">About Us</a></li>
-          <li><a href="/en/phong.html" class="nav-menu__link nav-menu__link--active">Rooms</a></li>
+          <li><a href="/en/phong.html" class="nav-menu__link nav-menu__link--active" aria-current="true">Rooms</a></li>
           <li><a href="/en/cam-nang-hue.html" class="nav-menu__link">Hue Guide</a></li>
           
           <li class="nav-menu__socials">
@@ -63,7 +67,7 @@
     </div>
   </header>
 
-  <main class="container">
+  <main id="main-content" tabindex="-1" class="container">
     
     <!-- Room details header -->
     <div class="room-header">
@@ -81,22 +85,25 @@
     <div class="room-gallery">
       <div class="room-gallery__main">
         <img 
-          src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=1200&h=675&q=80" 
-          alt="Comfortable Japanese Style Super King 2 room layout" 
+          src="/assets/images/content/super-king-2-1600.webp" 
+          alt="Japanese Style Super King 2 with a raised wooden platform and mint wall" 
+          width="1600" 
+          height="1067" 
+          fetchpriority="high" 
           id="gallery-main"
           referrerPolicy="no-referrer"
           style="transition: opacity 0.15s ease-in-out;"
         >
       </div>
       <div class="room-gallery__grid">
-        <div class="room-gallery__thumb room-gallery__thumb--active" data-large-img="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=1200&h=675&q=80">
-          <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=150&h=110&q=80" alt="Japanese Style Super King 2 room resting layout" referrerPolicy="no-referrer">
+        <div class="room-gallery__thumb room-gallery__thumb--active" data-large-img="/assets/images/content/super-king-2-1600.webp">
+          <img src="/assets/images/content/super-king-2-640.webp" alt="Japanese Style Super King 2 with a raised wooden platform and mint wall" referrerPolicy="no-referrer">
         </div>
-        <div class="room-gallery__thumb" data-large-img="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&h=675&q=80">
-          <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=150&h=110&q=80" alt="Handcrafted wooden tea tables inside suite" loading="lazy" decoding="async" referrerPolicy="no-referrer">
+        <div class="room-gallery__thumb" data-large-img="/assets/images/content/ban-tra-1600.webp">
+          <img src="/assets/images/content/ban-tra-640.webp" alt="Low tea table and floor cushions at Fairy's House Huế" loading="lazy" decoding="async" referrerPolicy="no-referrer">
         </div>
-        <div class="room-gallery__thumb" data-large-img="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=1200&h=675&q=80">
-          <img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=150&h=110&q=80" alt="Clean and quiet shower washroom details" loading="lazy" decoding="async" referrerPolicy="no-referrer">
+        <div class="room-gallery__thumb" data-large-img="/assets/images/content/khay-tra-1600.webp">
+          <img src="/assets/images/content/khay-tra-640.webp" alt="Water, tea and coffee tray at Fairy's House Huế" loading="lazy" decoding="async" referrerPolicy="no-referrer">
         </div>
       </div>
     </div>
@@ -127,8 +134,8 @@
 
         <div class="room-details__section">
           <h2 class="room-details__title_main">Check-in & Stay Policies</h2>
-          <p>• <strong>Check-in hours:</strong> From 14:00 PM onwards. <br>
-          • <strong>Check-out hours:</strong> Before 12:00 PM noon. <br>
+          <p>• <strong>Check-in hours:</strong> From 14:00 onwards. <br>
+          • <strong>Check-out hours:</strong> Before 12:00 noon. <br>
           • <strong>Hypoallergenic Environment:</strong> Smoking indoors is strictly prohibited to guarantee refreshing air and clean cotton linens for child-safety or allergy networks.</p>
         </div>
 
@@ -146,7 +153,7 @@
           <div class="booking-widget__price">Price: Best Rate Guarantee</div>
           
           <div class="booking-widget__ctas">
-            <a href="https://wa.me/84971045045" target="_blank" rel="noopener noreferrer" class="booking-widget__btn booking-widget__btn--main" style="background-color: #25D366;">
+            <a href="https://wa.me/84971045045" target="_blank" rel="noopener noreferrer" class="booking-widget__btn booking-widget__btn--main" style="background-color: #075E54;">
               Chat on WhatsApp
             </a>
             <a href="tel:+84971045045" class="booking-widget__btn booking-widget__btn--sub">

@@ -33,9 +33,13 @@
   <meta property="twitter:image" content="https://www.fairyshousehue.com/assets/images/og-image.jpg">
 
   <!-- Style Sheets -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..700&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;display=swap">
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
 
     <!-- Sticky Header -->
   <header class="header" id="header">
@@ -52,7 +56,7 @@
       <!-- Main Navigation Menu -->
       <nav>
         <ul class="nav-menu" id="nav-menu">
-          <li><a href="/en/index.html" class="nav-menu__link nav-menu__link--active">Home</a></li>
+          <li><a href="/en/index.html" class="nav-menu__link nav-menu__link--active" aria-current="page">Home</a></li>
           <li><a href="/en/gioi-thieu.html" class="nav-menu__link">About Us</a></li>
           <li><a href="/en/phong.html" class="nav-menu__link">Rooms</a></li>
           <li><a href="/en/cam-nang-hue.html" class="nav-menu__link">Hue Guide</a></li>
@@ -80,7 +84,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <!-- Hero Section -->
     <section class="hero hero--home">
       <div class="container hero__content">
@@ -449,7 +453,7 @@
         <div class="features-grid">
           <div class="feature-box">
             <h3 class="feature-box__title">Clean & Cozy Rooms</h3>
-            <p class="feature-box__desc">Well-organized, bright room spaces perfectly tailored for couples, small families, or travelers seeking a comfortable and serene sanctuary in Hue.</p>
+            <p class="feature-box__desc">Well-organized, bright <a href="/en/phong.html" class="text-link">room spaces</a> perfectly tailored for couples, small families, or travelers seeking a comfortable and serene sanctuary in Hue.</p>
           </div>
           <div class="feature-box">
             <h3 class="feature-box__title">Spacious & Convenient Parking</h3>
@@ -545,13 +549,13 @@
           </div>
           <div class="gallery-item-wrapper" data-category="interior" style="opacity: 1; transform: scale(1);">
             <div class="gallery-item">
-              <img src="/organized-images/03-common-space/khuvucgiatsay.jpg" alt="Airy laundry area" loading="lazy" decoding="async">
+              <img src="/organized-images/03-common-space/khuvucgiatsay.jpg" srcset="/assets/images/optimized/gallery/khuvucgiatsay-640.webp 640w" sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1199px) calc((100vw - 4rem) / 2), 320px" alt="Airy laundry area" loading="lazy" decoding="async">
               <div class="gallery-item__overlay">Airy Laundry Area</div>
             </div>
           </div>
           <div class="gallery-item-wrapper" data-category="interior" style="opacity: 1; transform: scale(1);">
             <div class="gallery-item">
-              <img src="/organized-images/03-common-space/maygiatsay.jpg" alt="Modern washer and dryer" loading="lazy" decoding="async">
+              <img src="/organized-images/03-common-space/maygiatsay.jpg" srcset="/assets/images/optimized/gallery/maygiatsay-640.webp 640w" sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1199px) calc((100vw - 4rem) / 2), 320px" alt="Modern washer and dryer" loading="lazy" decoding="async">
               <div class="gallery-item__overlay">Modern Washer & Dryer</div>
             </div>
           </div>
@@ -594,13 +598,13 @@
           </div>
           <div class="gallery-item-wrapper" data-category="exterior" style="opacity: 1; transform: scale(1);">
             <div class="gallery-item">
-              <img src="/assets/images/exterior/z7902721506798_02f4a277ed0834a844ab87abf27afe54.jpg" alt="Rooftop tea area with a scenic view" loading="lazy" decoding="async">
+              <img src="/assets/images/exterior/z7902721506798_02f4a277ed0834a844ab87abf27afe54.jpg" srcset="/assets/images/optimized/gallery/z7902721506798_02f4a277ed0834a844ab87abf27afe54-640.webp 640w" sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1199px) calc((100vw - 4rem) / 2), 320px" alt="Rooftop tea area with a scenic view" loading="lazy" decoding="async">
               <div class="gallery-item__overlay">Rooftop Tea View</div>
             </div>
           </div>
           <div class="gallery-item-wrapper" data-category="exterior" style="opacity: 1; transform: scale(1);">
             <div class="gallery-item">
-              <img src="/assets/images/exterior/ban-cong-cay-lon-ghe-sat-fairys-house-hue-01.jpg" alt="Balcony for afternoon tea" loading="lazy" decoding="async">
+              <img src="/assets/images/exterior/ban-cong-cay-lon-ghe-sat-fairys-house-hue-01.jpg" srcset="/assets/images/optimized/gallery/ban-cong-cay-lon-ghe-sat-fairys-house-hue-01-640.webp 640w" sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1199px) calc((100vw - 4rem) / 2), 320px" alt="Balcony for afternoon tea" loading="lazy" decoding="async">
               <div class="gallery-item__overlay">Afternoon Tea Balcony</div>
             </div>
           </div>
@@ -685,25 +689,25 @@
           </div>
           <div class="gallery-item-wrapper" data-category="rooms" style="opacity: 1; transform: scale(1);">
             <div class="gallery-item">
-              <img src="/assets/images/rooms/598987563_122138934404980959_1080324564919577105_n.jpg" alt="Three-bed family room" loading="lazy" decoding="async">
+              <img src="/assets/images/rooms/598987563_122138934404980959_1080324564919577105_n.jpg" srcset="/assets/images/optimized/gallery/598987563_122138934404980959_1080324564919577105_n-640.webp 640w" sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1199px) calc((100vw - 4rem) / 2), 320px" alt="Three-bed family room" loading="lazy" decoding="async">
               <div class="gallery-item__overlay">Three-Bed Family Room</div>
             </div>
           </div>
           <div class="gallery-item-wrapper" data-category="rooms" style="opacity: 1; transform: scale(1);">
             <div class="gallery-item">
-              <img src="/assets/images/rooms/599549726_122138934344980959_371873709730164694_n.jpg" alt="Warm wooden interior" loading="lazy" decoding="async">
+              <img src="/assets/images/rooms/599549726_122138934344980959_371873709730164694_n.jpg" srcset="/assets/images/optimized/gallery/599549726_122138934344980959_371873709730164694_n-640.webp 640w" sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1199px) calc((100vw - 4rem) / 2), 320px" alt="Warm wooden interior" loading="lazy" decoding="async">
               <div class="gallery-item__overlay">Warm Wooden Interior</div>
             </div>
           </div>
           <div class="gallery-item-wrapper" data-category="rooms" style="opacity: 1; transform: scale(1);">
             <div class="gallery-item">
-              <img src="/organized-images/04-rooms/phongtam1.jpg" alt="Bright bathroom sink area" loading="lazy" decoding="async">
+              <img src="/organized-images/04-rooms/phongtam1.jpg" srcset="/assets/images/optimized/gallery/phongtam1-640.webp 640w" sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1199px) calc((100vw - 4rem) / 2), 320px" alt="Bright bathroom sink area" loading="lazy" decoding="async">
               <div class="gallery-item__overlay">Bright Bathroom Vanity</div>
             </div>
           </div>
           <div class="gallery-item-wrapper" data-category="rooms" style="opacity: 1; transform: scale(1);">
             <div class="gallery-item">
-              <img src="/organized-images/04-rooms/phongtam2.jpg" alt="Clean private bathroom interior" loading="lazy" decoding="async">
+              <img src="/organized-images/04-rooms/phongtam2.jpg" srcset="/assets/images/optimized/gallery/phongtam2-640.webp 640w" sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1199px) calc((100vw - 4rem) / 2), 320px" alt="Clean private bathroom interior" loading="lazy" decoding="async">
               <div class="gallery-item__overlay">Clean Private Bathroom</div>
             </div>
           </div>
@@ -727,7 +731,7 @@
             
             <ul style="list-style-type: none; padding: 0; margin-top: 1.5rem;">
               <li style="margin-bottom: 0.75rem; border-bottom: 1px dashed rgba(0,0,0,0.08); padding-bottom: 0.5rem; display: flex; justify-content: space-between;">
-                <span>Location: <strong>An Dinh Palace</strong></span>
+                <span>Location: <strong><a href="/en/bai-viet/dia-diem-du-lich-gan-fairys-house-hue.html" class="text-link">An Dinh Palace</a></strong></span>
                 <span class="text-muted">450m (3-min walk)</span>
               </li>
               <li style="margin-bottom: 0.75rem; border-bottom: 1px dashed rgba(0,0,0,0.08); padding-bottom: 0.5rem; display: flex; justify-content: space-between;">

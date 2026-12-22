@@ -16,9 +16,13 @@
   <link rel="icon" type="image/png" href="/assets/images/optimized/favicon-96.png">
 
   <!-- Style Sheets -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..700&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;display=swap">
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
 
     <!-- Sticky Header -->
   <header class="header">
@@ -38,7 +42,7 @@
           <li><a href="/en/index.html" class="nav-menu__link">Home</a></li>
           <li><a href="/en/gioi-thieu.html" class="nav-menu__link">About Us</a></li>
           <li><a href="/en/phong.html" class="nav-menu__link">Rooms</a></li>
-          <li><a href="/en/cam-nang-hue.html" class="nav-menu__link nav-menu__link--active">Hue Guide</a></li>
+          <li><a href="/en/cam-nang-hue.html" class="nav-menu__link nav-menu__link--active" aria-current="page">Hue Guide</a></li>
           
           <li class="nav-menu__socials">
             <a href="https://www.facebook.com/profile.php?id=61579428786646" class="social-icon-link social-icon-link--facebook" target="_blank" rel="noopener noreferrer" title="Facebook - Fairy's House Huế">
@@ -63,7 +67,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
 
 
     <!-- Blog and Handbook Feed -->
@@ -72,7 +76,7 @@
         
         <div class="section__meta" style="margin-bottom: 3rem;">
           <span class="section__sub">Curated Knowledge</span>
-          <h2 class="section__title">Hue Guides & Practical Advice</h2>
+          <h1 class="section__title">Hue Guides & Practical Advice</h1>
           <p class="section__intro">Below are real, detailed guides written and updated regularly by Fairy’s House hosts to save you planning hours.</p>
         </div>
 
@@ -111,7 +115,7 @@
           <article class="blog-showcase" data-category="vui-choi">
             <div class="blog-showcase__img-box">
               <img 
-                src="/bai-viet/z7905090831053_0421a7edae07a83a7f086761119e8537.jpg" 
+                fetchpriority="high" src="/assets/images/content/cung-an-dinh-1200.webp" srcset="/assets/images/content/cung-an-dinh-640.webp 640w, /assets/images/content/cung-an-dinh-1200.webp 1200w" sizes="(max-width: 767px) calc(100vw - 2rem), 620px" width="1200" height="675" 
                 alt="Top local Hue places near our cozy homestay" 
                 style="width: 100%; height: 100%; object-fit: cover;"
                 referrerPolicy="no-referrer"
@@ -135,7 +139,7 @@
             </div>
             <div class="blog-showcase__img-box">
               <img 
-                src="/bai-viet/am-thuc-hue-5-1024x683.jpg" 
+                src="/assets/images/content/am-thuc-hue-5-1024.webp" srcset="/assets/images/content/am-thuc-hue-5-640.webp 640w, /assets/images/content/am-thuc-hue-5-1024.webp 1024w" sizes="(max-width: 767px) calc(100vw - 2rem), 620px" width="1024" height="683" 
                 alt="Excellent local specialty dishes in Hue" 
                 style="width: 100%; height: 100%; object-fit: cover;"
                 referrerPolicy="no-referrer"
@@ -148,7 +152,7 @@
           <article class="blog-showcase blog-showcase--divided" data-category="vui-choi">
             <div class="blog-showcase__img-box">
               <img 
-                src="/bai-viet/z7905080926702_f53e4ee90402123389e1d85db128f137.jpg" 
+                src="/assets/images/content/cam-nang-homestay-1200.webp" srcset="/assets/images/content/cam-nang-homestay-640.webp 640w, /assets/images/content/cam-nang-homestay-1200.webp 1200w" sizes="(max-width: 767px) calc(100vw - 2rem), 620px" width="1200" height="675" 
                 alt="Cozy lodging entryway" 
                 style="width: 100%; height: 100%; object-fit: cover;"
                 referrerPolicy="no-referrer"
@@ -173,7 +177,7 @@
             </div>
             <div class="blog-showcase__img-box">
               <img 
-                src="/bai-viet/am-thuc-hue-4-1024x683.jpg" 
+                src="/assets/images/content/am-thuc-hue-4-1024.webp" srcset="/assets/images/content/am-thuc-hue-4-640.webp 640w, /assets/images/content/am-thuc-hue-4-1024.webp 1024w" sizes="(max-width: 767px) calc(100vw - 2rem), 620px" width="1024" height="683" 
                 alt="Excellent local specialty dishes in Hue featured on top ratings reviews" 
                 style="width: 100%; height: 100%; object-fit: cover;"
                 referrerPolicy="no-referrer"
@@ -186,7 +190,7 @@
           <article class="blog-showcase blog-showcase--divided" data-category="ca-phe">
             <div class="blog-showcase__img-box">
               <img 
-                src="/bai-viet/z7905088702443_f23557384d820d7651fc4331e108fcbb.jpg" 
+                src="/assets/images/content/ca-phe-hue-1200.webp" srcset="/assets/images/content/ca-phe-hue-640.webp 640w, /assets/images/content/ca-phe-hue-1200.webp 1200w" sizes="(max-width: 767px) calc(100vw - 2rem), 620px" width="1200" height="900" 
                 alt="Famous salt coffee and cozy vintage gardens in Hue" 
                 style="width: 100%; height: 100%; object-fit: cover;"
                 referrerPolicy="no-referrer"

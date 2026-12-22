@@ -16,9 +16,13 @@
   <link rel="icon" type="image/png" href="/assets/images/optimized/favicon-96.png">
 
   <!-- Style Sheets -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..700&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;display=swap">
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
 
     <!-- Sticky Header -->
   <header class="header">
@@ -38,7 +42,7 @@
           <li><a href="/en/index.html" class="nav-menu__link">Home</a></li>
           <li><a href="/en/gioi-thieu.html" class="nav-menu__link">About Us</a></li>
           <li><a href="/en/phong.html" class="nav-menu__link">Rooms</a></li>
-          <li><a href="/en/cam-nang-hue.html" class="nav-menu__link nav-menu__link--active">Hue Guide</a></li>
+          <li><a href="/en/cam-nang-hue.html" class="nav-menu__link nav-menu__link--active" aria-current="true">Hue Guide</a></li>
           
           <li class="nav-menu__socials">
             <a href="https://www.facebook.com/profile.php?id=61579428786646" class="social-icon-link social-icon-link--facebook" target="_blank" rel="noopener noreferrer" title="Facebook - Fairy's House Huế">
@@ -63,7 +67,7 @@
     </div>
   </header>
 
-  <main class="container">
+  <main id="main-content" tabindex="-1" class="container">
     
     <!-- Article Header -->
     <div class="article-header" style="max-width: 800px; margin: 0 auto 3rem;">
@@ -81,7 +85,7 @@
       
       <div style="border-radius: 8px; overflow: hidden; height: 420px; margin-bottom: 2rem;">
         <img 
-          src="/bai-viet/z7905071837132_a8ac7bf243d3e8cec1a67860dacf83dc.jpg" 
+          fetchpriority="high" src="/assets/images/content/phong-ngu-1200.webp" srcset="/assets/images/content/phong-ngu-640.webp 640w, /assets/images/content/phong-ngu-1200.webp 1200w" sizes="(max-width: 767px) calc(100vw - 2rem), 800px" width="1200" height="675" 
           alt="Clean bed setup in a modern bedroom" 
           style="width: 100%; height: 100%; object-fit: cover;"
           referrerPolicy="no-referrer"
@@ -108,7 +112,7 @@
         <p>Fairy’s House Huế offers flexible luggage storage. Our welcoming team is available on WhatsApp around the clock to support your arrival coordinate schedules.</p>
 
         <h2 style="font-size: 1.45rem; color: var(--color-primary); margin-top: 2rem; margin-bottom: 1rem; font-weight: 600;">Choose Fairy’s House Huế for Peace of Mind</h2>
-        <p>If you appreciate tranquil environments, hotel-standard cleanliness, and genuine Hue hospitality, Fairy's House is the perfect fit. Enjoy private, air-conditioned suites, a relaxing shared garden, and warm local support.</p>
+        <p>If you appreciate tranquil environments, hotel-standard cleanliness, and genuine Hue hospitality, Fairy's House is the perfect fit. Enjoy <a href="/en/phong.html" class="text-link">private, air-conditioned suites</a>, a relaxing shared garden, and warm local support.</p>
         
         <p style="margin-top: 2rem; border-top: 1px dashed var(--border-light); padding-top: 1.5rem;">Ready to reserve? Drop a quick text to our hosting team on Zalo or WhatsApp to lock down the best rates for your Hue vacation schedule!</p>
       </div>

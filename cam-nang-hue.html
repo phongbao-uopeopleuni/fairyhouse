@@ -24,9 +24,13 @@
   <meta property="og:image" content="https://www.fairyshousehue.com/assets/images/og-image.jpg">
 
   <!-- Style Sheets -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..700&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;display=swap">
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
 
     <!-- Sticky Header -->
   <header class="header">
@@ -46,7 +50,7 @@
           <li><a href="/index.html" class="nav-menu__link">Trang chủ</a></li>
           <li><a href="/gioi-thieu.html" class="nav-menu__link">Giới thiệu</a></li>
           <li><a href="/phong.html" class="nav-menu__link">Phòng nghỉ</a></li>
-          <li><a href="/cam-nang-hue.html" class="nav-menu__link nav-menu__link--active">Cẩm nang Huế</a></li>
+          <li><a href="/cam-nang-hue.html" class="nav-menu__link nav-menu__link--active" aria-current="page">Cẩm nang Huế</a></li>
           
           <li class="nav-menu__socials">
             <a href="https://www.facebook.com/profile.php?id=61579428786646" class="social-icon-link social-icon-link--facebook" target="_blank" rel="noopener noreferrer" title="Facebook - Fairy's House Huế">
@@ -71,7 +75,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
 
 
     <!-- Blog Grid List Section -->
@@ -79,7 +83,7 @@
       <div class="container">
         <div class="section__meta" style="margin-bottom: 3rem;">
           <span class="section__sub">Cập nhật lịch trình</span>
-          <h2 class="section__title">Kinh nghiệm khám phá Huế từ tâm</h2>
+          <h1 class="section__title">Kinh nghiệm khám phá Huế từ tâm</h1>
           <p class="section__intro">Chúng tôi ghi chép những thông tin chân thực này dựa trên kinh nghiệm đón hàng ngàn lượt khách nghỉ trú, giúp bạn tự tin lên đường du ngoạn cố đô.</p>
         </div>
 
@@ -117,7 +121,7 @@
           <article class="card card-item" data-category="vui-choi">
             <div class="card__img-wrapper">
               <img 
-                src="/bai-viet/z7905090831053_0421a7edae07a83a7f086761119e8537.jpg" 
+                fetchpriority="high" src="/assets/images/content/cung-an-dinh-1200.webp" srcset="/assets/images/content/cung-an-dinh-640.webp 640w, /assets/images/content/cung-an-dinh-1200.webp 1200w" sizes="(max-width: 767px) calc(100vw - 2rem), 400px" 
                 alt="Những địa điểm tham quan cực đẹp lân cận homestay Fairy's House" 
                 class="card__img"
                 width="800"
@@ -137,7 +141,7 @@
           <article class="card card-item" data-category="quan-an">
             <div class="card__img-wrapper">
               <img 
-                src="/bai-viet/am-thuc-hue-5-1024x683.jpg" 
+                src="/assets/images/content/am-thuc-hue-5-1024.webp" srcset="/assets/images/content/am-thuc-hue-5-640.webp 640w, /assets/images/content/am-thuc-hue-5-1024.webp 1024w" sizes="(max-width: 767px) calc(100vw - 2rem), 400px" 
                 alt="Các khay bánh lọc bánh bèo nóng hổi xứ Huế" 
                 class="card__img"
                 width="800"
@@ -158,7 +162,7 @@
           <article class="card card-item" data-category="vui-choi">
             <div class="card__img-wrapper">
               <img 
-                src="/bai-viet/z7905080926702_f53e4ee90402123389e1d85db128f137.jpg" 
+                src="/assets/images/content/cam-nang-homestay-1200.webp" srcset="/assets/images/content/cam-nang-homestay-640.webp 640w, /assets/images/content/cam-nang-homestay-1200.webp 1200w" sizes="(max-width: 767px) calc(100vw - 2rem), 400px" 
                 alt="Lựa chọn homestay uy tín sạch chuẩn hình mạng" 
                 class="card__img"
                 width="800"
@@ -170,7 +174,7 @@
             <div class="card__body">
               <span class="text-muted" style="font-size: 0.8rem; margin-bottom: 0.5rem; display: block;">💡 Hỏi đáp bổ ích | Đọc trong 4 phút</span>
               <h3 class="card__title">Kinh nghiệm đặt homestay Huế tránh bẫy rác mạng</h3>
-              <p class="card__text">Để tránh cảnh phòng hẹp bí rách nát, chăn gối hôi nồng hay chủ nhà cau có khó tính. Ghi nhớ ngay những tiêu chí quan trọng về vệ sinh, giá ẩn và địa chỉ chuẩn trước lúc chuyển khoản cọc...</p>
+              <p class="card__text">Những tiêu chí nên kiểm tra trước khi chuyển khoản đặt cọc: vị trí, vệ sinh, chi phí phát sinh và cách liên hệ trực tiếp với chủ nhà...</p>
               <a href="/bai-viet/kinh-nghiem-dat-homestay-o-hue.html" class="btn btn--light" style="align-self: flex-start; margin-top: auto;">Đọc bài viết</a>
             </div>
           </article>
@@ -179,7 +183,7 @@
           <article class="card card-item" data-category="quan-an">
             <div class="card__img-wrapper">
               <img 
-                src="/bai-viet/am-thuc-hue-4-1024x683.jpg" 
+                src="/assets/images/content/am-thuc-hue-4-1024.webp" srcset="/assets/images/content/am-thuc-hue-4-640.webp 640w, /assets/images/content/am-thuc-hue-4-1024.webp 1024w" sizes="(max-width: 767px) calc(100vw - 2rem), 400px" 
                 alt="Địa điểm ăn uống đạt điểm số cao trên Google Reviews tại Huế" 
                 class="card__img"
                 width="800"
@@ -200,7 +204,7 @@
           <article class="card card-item" data-category="ca-phe">
             <div class="card__img-wrapper">
               <img 
-                src="/bai-viet/z7905088702443_f23557384d820d7651fc4331e108fcbb.jpg" 
+                src="/assets/images/content/ca-phe-hue-1200.webp" srcset="/assets/images/content/ca-phe-hue-640.webp 640w, /assets/images/content/ca-phe-hue-1200.webp 1200w" sizes="(max-width: 767px) calc(100vw - 2rem), 400px" 
                 alt="Đặc sản cà phê muối lừng danh và không gian lãng mạn tại Huế" 
                 class="card__img"
                 width="800"

@@ -17,9 +17,13 @@
   <link rel="icon" type="image/png" href="/assets/images/optimized/favicon-96.png">
 
   <!-- Style Sheets -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..700&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;display=swap">
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
 
     <!-- Sticky Header -->
   <header class="header">
@@ -39,7 +43,7 @@
           <li><a href="/en/index.html" class="nav-menu__link">Home</a></li>
           <li><a href="/en/gioi-thieu.html" class="nav-menu__link">About Us</a></li>
           <li><a href="/en/phong.html" class="nav-menu__link">Rooms</a></li>
-          <li><a href="/en/cam-nang-hue.html" class="nav-menu__link nav-menu__link--active">Hue Guide</a></li>
+          <li><a href="/en/cam-nang-hue.html" class="nav-menu__link nav-menu__link--active" aria-current="true">Hue Guide</a></li>
           
           <li class="nav-menu__socials">
             <a href="https://www.facebook.com/profile.php?id=61579428786646" class="social-icon-link social-icon-link--facebook" target="_blank" rel="noopener noreferrer" title="Facebook - Fairy's House Huế">
@@ -64,7 +68,7 @@
     </div>
   </header>
 
-  <main class="container">
+  <main id="main-content" tabindex="-1" class="container">
     
     <!-- Article Header -->
     <div class="article-header" style="max-width: 800px; margin: 0 auto 3rem;">
@@ -82,7 +86,7 @@
       
       <div style="border-radius: 8px; overflow: hidden; height: 420px; margin-bottom: 2rem;">
         <img 
-          src="/bai-viet/z7905088702443_f23557384d820d7651fc4331e108fcbb.jpg" 
+          fetchpriority="high" src="/assets/images/content/ca-phe-hue-1200.webp" srcset="/assets/images/content/ca-phe-hue-640.webp 640w, /assets/images/content/ca-phe-hue-1200.webp 1200w" sizes="(max-width: 767px) calc(100vw - 2rem), 800px" width="1200" height="900" 
           alt="Traditional cozy coffee drip set with delicate froth" 
           style="width: 100%; height: 100%; object-fit: cover;"
           referrerPolicy="no-referrer"
@@ -138,8 +142,8 @@
 
         <div style="border-radius: 8px; overflow: hidden; height: 350px; margin-top: 3rem; margin-bottom: 2rem;">
           <img 
-            src="https://images.unsplash.com/photo-1590073242678-70ee3fc28e84?auto=format&fit=crop&w=800&h=450&q=80" 
-            alt="Beautiful green private terrace at Fairy's House" 
+            src="/assets/images/content/ban-cong-1200.webp" srcset="/assets/images/content/ban-cong-640.webp 640w, /assets/images/content/ban-cong-1200.webp 1200w" sizes="(max-width: 767px) calc(100vw - 2rem), 800px" width="1200" height="1600" 
+            alt="Balcony with plants and iron chairs at Fairy's House Huế" 
             style="width: 100%; height: 100%; object-fit: cover;"
             referrerPolicy="no-referrer"
             loading="lazy" decoding="async"
@@ -147,7 +151,7 @@
         </div>
 
         <h2 style="font-size: 1.45rem; color: var(--color-primary); margin-top: 2rem; margin-bottom: 1rem; font-weight: 600;">Relax and Indulge in Authentic Flavors at Fairy's House</h2>
-        <p>A full day spent searching for Hue's best coffee landmarks is best completed with a restful evening at a peaceful haven. At **Fairy's House Huế**, we prepare custom coffee drips and calming local herbal teas on our flower-lined terrace for all guests to enjoy.</p>
+        <p>A full day spent searching for Hue's best coffee landmarks is best completed with a restful evening at a peaceful haven. At <a href="/en/phong.html" class="text-link">Fairy's House Huế</a>, we prepare custom coffee drips and calming local herbal teas on our flower-lined terrace for all guests to enjoy.</p>
         <p>Nestled in the prime An Cuu neighborhood, our homestay keeps you within a brisk, convenient 5-to-10 minute motorbike trip of all the incredible cafés mentioned above. Let us soothe your journey with genuine Hue hospitality!</p>
         
         <p style="text-align: center; margin-top: 2.5rem;">
