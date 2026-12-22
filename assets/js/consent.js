@@ -6,8 +6,8 @@
  * - Khách đồng ý: chỉ tải GA trên tên miền chính, nên Preview/localhost không gửi số liệu.
  */
 
-// Mã "G-..." của web stream www.fairyshousehue.com. Để trống khi chưa xác minh.
-export const GA_MEASUREMENT_ID = '';
+// Mã của web stream www.fairyshousehue.com (GA4 "Fairy House Website"). Để trống là tắt đo.
+export const GA_MEASUREMENT_ID = 'G-7359V5NFE0';
 
 const PRODUCTION_HOST = 'www.fairyshousehue.com';
 const STORAGE_KEY = 'fairy-consent';
