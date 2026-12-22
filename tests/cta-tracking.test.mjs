@@ -114,7 +114,7 @@ test('only explicit room-list booking CTA is counted', () => {
   assert.equal(getChannel('https://www.google.com/maps/dir/?api=1&destination=16.4540514,107.5967128'), 'directions');
 });
 
-function consentHarness(hostname, initial) {
+function consentHarness(hostname, initial, lang = 'en') {
   let stored = initial ? JSON.stringify({analytics: initial, at: Date.now()}) : null;
   const children = [];
   const scripts = [];
@@ -129,7 +129,7 @@ function consentHarness(hostname, initial) {
   const win = {navigator: {}, location: {hostname}, innerWidth: 1000,
     localStorage: {getItem: () => stored, setItem: (_, value) => { stored = value; }},
     addEventListener() {}, removeEventListener() {},
-    document: {documentElement: {lang: 'en'}, cookie: '', createElement,
+    document: {documentElement: {lang}, cookie: '', createElement,
       head: {append: node => scripts.push(node)},
       body: {append: node => children.push(node)},
       querySelector: selector => selector === '.footer-privacy' ? footer : null,
@@ -137,7 +137,7 @@ function consentHarness(hostname, initial) {
   };
   const choose = index => children.at(-1).children[1].children[index].listeners.click();
   const reopen = () => footer.children.at(-1).listeners.click();
-  return {win, scripts, choose, reopen};
+  return {win, scripts, children, choose, reopen};
 }
 
 test('production host: no tag before consent, once after grant, revoke and regrant', () => {
@@ -159,14 +159,36 @@ test('production host: no tag before consent, once after grant, revoke and regra
 });
 
 test('denied, localhost and preview never load Google script', () => {
-  for (const [host, choice] of [['www.fairyshousehue.com','denied'], ['localhost','granted'], ['preview.vercel.app','granted']]) {
-    const {win,scripts} = consentHarness(host, choice);
+  for (const [host, index] of [['www.fairyshousehue.com', 0], ['localhost', 1], ['preview.vercel.app', 1]]) {
+    const {win, scripts, choose} = consentHarness(host);
     initConsent(win, 'G-TEST');
+    choose(index);
     assert.equal(scripts.length, 0);
     assert.equal(win.gtag, undefined);
   }
 });
 
+
+test('every new page asks again, even after previously stored consent or refusal', () => {
+  for (const previous of ['granted', 'denied']) {
+    for (const lang of ['vi', 'en']) {
+      const {win, scripts, children, choose} = consentHarness('www.fairyshousehue.com', previous, lang);
+      win.localStorage.getItem = () => { throw Error('Consent must not read old storage'); };
+      win.localStorage.setItem = () => { throw Error('Consent must not persist'); };
+      initConsent(win, 'G-TEST');
+      assert.equal(children.length, 1);
+      assert.equal(children[0].className, 'consent-bar');
+      assert.equal(children[0].children[0].children[0].textContent, lang === 'vi' ? 'Tùy chọn riêng tư' : 'Privacy options');
+      assert.equal(win.fairyConsent.analytics, 'pending');
+      assert.equal(win['ga-disable-G-TEST'], true);
+      assert.equal(scripts.length, 0);
+      assert.equal(win.gtag, undefined);
+      choose(previous === 'granted' ? 0 : 1);
+      assert.equal(win.fairyConsent.analytics, previous === 'granted' ? 'denied' : 'granted');
+      assert.equal(scripts.length, previous === 'granted' ? 0 : 1);
+    }
+  }
+});
 
 test('one GA event for every requested CTA channel after consent', () => {
   const {win, fire} = setup({consent: 'granted'});
