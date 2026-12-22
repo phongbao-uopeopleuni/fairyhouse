@@ -49,7 +49,7 @@
 
 .consent-bar__btn:focus-visible,
 .consent-options:focus-visible {
-  outline: 3px solid var(--color-secondary);
+  outline: 3px solid var(--color-secondary-deep);
   outline-offset: 2px;
 }
 
