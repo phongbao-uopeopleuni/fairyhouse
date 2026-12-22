@@ -3,6 +3,10 @@
  * Handcrafted, robust vanilla JS with zero external dependencies.
  */
 
+import '../css/consent.css';
+import './consent.js';
+import './cta-tracking.js';
+
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.events-list').forEach((list, listIndex) => {
     const track = list.querySelector('.events-track');

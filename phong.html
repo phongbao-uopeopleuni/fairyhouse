@@ -358,16 +358,5 @@
   <!-- Main Controller Library -->
   <script type="module" src="/assets/js/main.js"></script>
 
-  <script>
-    (function () {
-      document.addEventListener('click', function (e) {
-        var el = e.target.closest('[data-conversion]');
-        if (!el) return;
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({ event: 'cta_click', cta_type: el.getAttribute('data-conversion') });
-      });
-    })();
-  </script>
-
 </body>
 </html>

@@ -1112,21 +1112,6 @@
   <!-- Main Controller Library -->
   <script type="module" src="/assets/js/main.js"></script>
 
-  <!-- Conversion Tracking: gắn GTM event khi click CTA có data-conversion -->
-  <script>
-    (function () {
-      document.addEventListener('click', function (e) {
-        var el = e.target.closest('[data-conversion]');
-        if (!el) return;
-        var action = el.getAttribute('data-conversion');
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({ event: 'cta_click', cta_type: action });
-        // Nếu đã gắn Google Ads tag thực tế, uncomment dòng dưới:
-        // if (typeof gtag === 'function') gtag('event', 'conversion', { send_to: 'AW-XXXXXXXXX/YYYYYYY' });
-      });
-    })();
-  </script>
-
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       // Setup infinite marquee by duplicating slides
