@@ -20,6 +20,12 @@
   line-height: 1.5;
 }
 
+.consent-bar__text strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--color-primary);
+}
+
 .consent-bar__text a {
   color: var(--color-accent-dark);
   text-decoration: underline;

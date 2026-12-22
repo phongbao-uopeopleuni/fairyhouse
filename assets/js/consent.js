@@ -2,6 +2,7 @@
  * Hỏi ý kiến khách trước khi bật Google Analytics 4.
  *
  * - Chưa điền GA_MEASUREMENT_ID: không hiện thanh hỏi, không tải gì.
+ * - Hỏi lại khi tải mỗi trang mới; lựa chọn chỉ áp dụng cho trang hiện tại.
  * - Khách chưa chọn hoặc từ chối: không tải mã của Google.
  * - Khách đồng ý: chỉ tải GA trên tên miền chính, nên Preview/localhost không gửi số liệu.
  */
@@ -10,7 +11,6 @@
 export const GA_MEASUREMENT_ID = 'G-7359V5NFE0';
 
 const PRODUCTION_HOST = 'www.fairyshousehue.com';
-const STORAGE_KEY = 'fairy-consent';
 const ONE_YEAR_SECONDS = 365 * 24 * 60 * 60;
 
 const TEXT = {
@@ -31,24 +31,6 @@ const TEXT = {
     accept: 'Accept',
   },
 };
-
-function readChoice(win) {
-  try {
-    const saved = JSON.parse(win.localStorage.getItem(STORAGE_KEY));
-    const isFresh = Date.now() - saved.at < ONE_YEAR_SECONDS * 1000;
-    return isFresh && ['granted', 'denied'].includes(saved.analytics) ? saved.analytics : null;
-  } catch {
-    return null;
-  }
-}
-
-function saveChoice(win, analytics) {
-  try {
-    win.localStorage.setItem(STORAGE_KEY, JSON.stringify({ analytics, at: Date.now() }));
-  } catch {
-    // Trình duyệt chặn lưu trữ: lựa chọn chỉ có hiệu lực trên trang hiện tại.
-  }
-}
 
 function startAnalytics(win, id) {
   win[`ga-disable-${id}`] = false;
@@ -125,7 +107,6 @@ export function initConsent(win, id = GA_MEASUREMENT_ID) {
   };
 
   const choose = (analytics) => {
-    saveChoice(win, analytics);
     apply(analytics);
     closeBar();
   };
@@ -153,7 +134,9 @@ export function initConsent(win, id = GA_MEASUREMENT_ID) {
     bar.setAttribute('aria-label', text.label);
     const message = document.createElement('p');
     message.className = 'consent-bar__text';
-    message.append(`${text.message} `, createPolicyLink());
+    const title = document.createElement('strong');
+    title.textContent = text.label;
+    message.append(title, `${text.message} `, createPolicyLink());
     const actions = document.createElement('div');
     actions.className = 'consent-bar__actions';
     actions.append(createButton(text.decline, 'denied'), createButton(text.accept, 'granted'));
@@ -177,9 +160,9 @@ export function initConsent(win, id = GA_MEASUREMENT_ID) {
     footerLine.append(' · ', options);
   }
 
-  const saved = readChoice(win);
-  if (saved) apply(saved);
-  else openBar();
+  win.fairyConsent = { analytics: 'pending' };
+  if (win.location.hostname === PRODUCTION_HOST) win[`ga-disable-${id}`] = true;
+  openBar();
 }
 
 if (typeof window !== 'undefined') initConsent(window);

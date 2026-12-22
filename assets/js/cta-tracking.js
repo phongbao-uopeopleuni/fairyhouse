@@ -33,7 +33,9 @@ const PLACEMENTS = [
   ['room_card', '.card__actions, .room-showcase__actions'],
 ];
 
-export function getChannel(href) {
+export function getChannel(href, conversion) {
+  // Chỉ các CTA điều hướng xem phòng được đánh dấu rõ mới tính ý định đặt phòng.
+  if (conversion === 'booking_cta' && /^\/(?:en\/)?phong\.html$/.test(href || '')) return 'booking';
   const match = CHANNELS.find(([, pattern]) => pattern.test(href || ''));
   return match ? match[0] : null;
 }
@@ -57,7 +59,7 @@ export function initCtaTracking(win) {
     // auxclick cũng phát cho chuột phải; chỉ nhận chuột giữa (mở tab mới).
     if (event.type === 'auxclick' && event.button !== 1) return;
     const link = event.target?.closest?.('a[href]');
-    const channel = link && getChannel(link.getAttribute('href'));
+    const channel = link && getChannel(link.getAttribute('href'), link.getAttribute('data-conversion'));
     if (!channel || !hasAnalyticsConsent(win)) return;
 
     const placement = getPlacement(link);
