@@ -251,20 +251,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
-  // Guest reviews: the inline script duplicates every card for the former marquee.
-  // The track is now scrolled by the visitor, so drop the duplicated half.
-  const reviewTrack = document.getElementById('testimonialSlidesContainer');
-  if (reviewTrack) {
-    const slides = Array.from(reviewTrack.querySelectorAll('.testimonial-slide'));
-    const half = slides.length / 2;
-    if (Number.isInteger(half) && half > 0 && slides.slice(0, half).every((slide, i) => slide.isEqualNode(slides[half + i]))) {
-      slides.slice(half).forEach(slide => slide.remove());
-    }
-    reviewTrack.setAttribute('role', 'region');
-    reviewTrack.setAttribute('tabindex', '0');
-    reviewTrack.setAttribute('aria-label', window.location.pathname.includes('/en/') ? 'Guest reviews, scroll sideways' : 'Đánh giá của khách, cuộn ngang để xem');
-  }
-
   // 1. Mobile Menu Open/Close Toggle
   const menuToggle = document.getElementById('menu-toggle');
   const navMenu = document.getElementById('nav-menu');

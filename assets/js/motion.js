@@ -1,6 +1,6 @@
 const REVEAL_TARGETS = [
   '.about-block__img', '.about-block__content', '.map-embed', '.map-info',
-  '.testimonial-slider-wrapper', '.section__meta', '.grid-3 .card',
+  '.section__meta', '.grid-3 .card',
   '.features-grid .feature-box', '.about-block__list-item',
   '.room-showcase__media', '.room-showcase__content', '.gallery-item-wrapper',
 ].join(', ');
