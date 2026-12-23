@@ -77,10 +77,11 @@ npm run build
 
 Trang HTML mới phải được thêm vào `vite.config.ts`, nếu không sẽ thiếu trong bản build. Trang muốn lên Google thì thêm vào `public/sitemap.xml`.
 
+Khi đổi nội dung chính của trang (chữ, ảnh, liên kết trong bài), sửa `lastmod` của trang đó trong `public/sitemap.xml` thành ngày đổi. Chỉ đổi chân trang hoặc giao diện chung thì giữ nguyên ngày.
+
 ## Việc còn mở
 
 - [ ] Xem GA4 Realtime và báo cáo có `cta_click` chưa. Ngày 22/12 website đã gửi được sự kiện (máy chủ trả 204) nhưng Realtime chưa hiện số.
-- [ ] Cập nhật `lastmod` trong sitemap: các trang đã đổi ngày 22/12 nhưng sitemap vẫn ghi ngày cũ.
 - [ ] Xác minh Search Console, gửi sitemap và lưu mốc ban đầu (chi tiết ở checklist GBP).
 - [ ] Hoàn tất checklist GBP (GĐ4).
 - [ ] GĐ5: chọn CTA nổi bật và quyết định giữ hay gộp `homestay-hue.html`. Chỉ xét khi có đủ số liệu theo chu kỳ 28 ngày, dự kiến từ 28/12/2026 và dời lại nếu GA4 chưa hiện số. Trước đó giữ nguyên bố cục, đích CTA và canonical.
