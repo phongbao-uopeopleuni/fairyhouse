@@ -24,10 +24,16 @@ Website giới thiệu chính thức cho **Fairy's House Homestay Huế** tại 
 
 ## Cấu trúc chính
 
-- `index.html`, `phong.html`, `gioi-thieu.html`, `lien-he.html`: bản tiếng Việt
+- `index.html`, `phong.html`, `gioi-thieu.html`, `homestay-hue.html`, `cam-nang-hue.html`, `phong/`, `bai-viet/`: bản tiếng Việt
+- `chinh-sach-rieng-tu.html`, `dieu-khoan-quy-dinh.html`: chính sách riêng tư, điều khoản và quy định
 - `en/`: bản tiếng Anh
-- `assets/css/style.css`: toàn bộ giao diện
-- `assets/js/main.js`: menu, gallery, lightbox, weather ticker
+- `assets/css/style.css`: giao diện chính; `assets/css/consent.css`: thanh hỏi quyền đo và các trang chính sách
+- `assets/js/main.js`: menu, lightbox, weather ticker
+- `assets/js/motion.js`: hiệu ứng cuộn, chuyển ảnh phòng
+- `assets/js/consent.js`, `assets/js/cta-tracking.js`: hỏi quyền và đo lượt bấm liên hệ bằng GA4
+- `public/`: `robots.txt`, `sitemap.xml` và ảnh cần URL cố định
+- `docs/`: [nhật ký SEO](./docs/seo-nhat-ky.md), [checklist Google Business Profile](./docs/seo-gbp-checklist.md)
+- `tests/`: chạy bằng `node --test tests/*.test.mjs`
 - `assets/images/`: hình ảnh dự án
 
 ## Chạy local

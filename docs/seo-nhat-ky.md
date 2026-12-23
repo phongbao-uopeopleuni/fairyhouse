@@ -1,0 +1,76 @@
+# Nhật ký nâng cấp SEO (12/2026)
+
+Tệp này ghi những gì đã lên website, cách vận hành và việc còn mở. Đợt SEO sau thì thêm vào đây. Phần Google Business Profile theo dõi ở [seo-gbp-checklist.md](./seo-gbp-checklist.md).
+
+## Đã lên website
+
+| PR | Ngày gộp (giờ VN) | Nội dung |
+| --- | --- | --- |
+| [7](https://github.com/phongbao-uopeopleuni/fairyhouse/pull/7) | 22/12/2026 | GĐ1 kỹ thuật, GĐ2 đo lượt bấm liên hệ, GĐ3 nội dung và ảnh |
+| [8](https://github.com/phongbao-uopeopleuni/fairyhouse/pull/8) | 22/12/2026 | Trang Điều khoản & quy định, căn giữa chân trang, câu xin phép ngắn hơn |
+| [9](https://github.com/phongbao-uopeopleuni/fairyhouse/pull/9) | 22/12/2026 | Đếm nút xem phòng, sửa link và hreflang, checklist GBP (GĐ4) |
+| [10](https://github.com/phongbao-uopeopleuni/fairyhouse/pull/10) | 22/12/2026 | Hiệu ứng cuộn và chuyển ảnh phòng nhẹ hơn |
+| [11](https://github.com/phongbao-uopeopleuni/fairyhouse/pull/11) | 22/12/2026 | Chỉ hỏi quyền đo một lần trong mỗi phiên truy cập |
+
+### Kỹ thuật
+- `robots.txt` và `sitemap.xml` (25 URL) nằm trong `public/` để có trong bản build.
+- Ảnh cần URL cố định (logo, ảnh chia sẻ, ảnh trong dữ liệu có cấu trúc) nằm trong `public/assets/images/`.
+- Mọi trang có canonical, trừ hai trang 404. Các cặp trang Việt/Anh tương đương có hreflang hai chiều.
+- `noindex`: hai trang 404, chính sách riêng tư và điều khoản, cả hai ngôn ngữ. Các trang này không có trong sitemap.
+- Trang `lien-he.html` không tồn tại; link liên hệ trỏ về khối liên hệ ở chân trang.
+
+### Nội dung và giao diện
+- Mỗi trang một H1; sửa chính tả, alt và liên kết nội bộ.
+- Thay ảnh kho bằng ảnh thật của cơ sở, dạng WebP kèm srcset (`public/assets/images/content/`).
+- Không lấy được thời tiết thật thì không hiện số thay thế.
+- Tăng tương phản, dùng được bằng bàn phím, tôn trọng chế độ giảm chuyển động.
+
+## Đo lượt bấm liên hệ (GA4)
+
+- Property **Fairy House Website**, mã đo `G-7359V5NFE0`, đặt ở `assets/js/consent.js`. Để trống mã là tắt đo và không hiện thanh hỏi.
+- Google Analytics chỉ tải khi khách bấm "Đồng ý" và chỉ trên `www.fairyshousehue.com`. Preview và localhost không gửi số liệu.
+- Trình duyệt bật Global Privacy Control được coi như từ chối và không bị hỏi.
+- Lựa chọn lưu trong `sessionStorage` của tab: chuyển trang hay tải lại không hỏi lại, phiên mới thì hỏi lại. Khách đổi ý bằng "Tùy chọn riêng tư" ở chân trang.
+- Chỉ có một sự kiện tự đặt là `cta_click`, kèm ba nhãn:
+
+| Nhãn | Giá trị |
+| --- | --- |
+| `cta_channel` | `phone`, `zalo`, `whatsapp`, `messenger`, `facebook`, `email`, `directions`, `booking` |
+| `cta_placement` | `floating`, `header`, `footer`, `hero`, `room_widget`, `feedback`, `room_card`, `content` |
+| `page_language` | `vi`, `en` |
+
+- `booking` là lượt bấm sang trang phòng ở nút được đánh dấu `data-conversion="booking_cta"`, **không phải** lượt đặt phòng.
+- Không gửi tên, số điện thoại, chữ trên nút hay URL đích của khách trong nhãn.
+- Số liệu chỉ gồm khách đã đồng ý, nên thấp hơn thực tế. Dùng để so các kênh, không dùng làm tổng số khách liên hệ.
+- Ngày 22/12/2026 có vài lượt bấm thử; bỏ ngày này khi phân tích.
+
+**Khi đổi số điện thoại, link Zalo, Messenger hoặc bản đồ:** sửa cả `CHANNELS` trong `assets/js/cta-tracking.js`, nếu không lượt bấm sẽ không được đếm.
+
+**Khi đổi cách đo:** cập nhật cả hai trang chính sách riêng tư (`chinh-sach-rieng-tu.html` và `en/chinh-sach-rieng-tu.html`).
+
+## Trang Điều khoản & quy định
+
+`dieu-khoan-quy-dinh.html` và bản `en/`. Chân trang mọi trang có link tới từng mục, nên giữ nguyên các `id` của tiêu đề. Nội dung chủ cơ sở chọn ngày 22/12/2026:
+- Mức cọc trao đổi qua Zalo.
+- Điều kiện đổi, hủy và hoàn cọc báo khi xác nhận, trước khi khách chuyển tiền.
+- Nhận tiền mặt và chuyển khoản.
+- Giữ yên tĩnh sau 22:00; bồi thường nếu làm hỏng đồ.
+
+Nội dung chưa được luật sư xem. Khi đổi chính sách, sửa cả hai ngôn ngữ và ngày cập nhật ở đầu trang.
+
+## Kiểm tra trước khi phát hành
+
+```bash
+node --test tests/*.test.mjs
+npm run lint
+npm run build
+```
+
+Trang HTML mới phải được thêm vào `vite.config.ts`, nếu không sẽ thiếu trong bản build. Trang muốn lên Google thì thêm vào `public/sitemap.xml`.
+
+## Việc còn mở
+
+- [ ] Xem GA4 Realtime và báo cáo có `cta_click` chưa. Ngày 22/12 website đã gửi được sự kiện (máy chủ trả 204) nhưng Realtime chưa hiện số.
+- [ ] Xác minh Search Console, gửi sitemap và lưu mốc ban đầu (chi tiết ở checklist GBP).
+- [ ] Hoàn tất checklist GBP (GĐ4).
+- [ ] GĐ5: chọn CTA nổi bật và quyết định giữ hay gộp `homestay-hue.html`. Chỉ xét khi có đủ số liệu theo chu kỳ 28 ngày, dự kiến từ 28/12/2026 và dời lại nếu GA4 chưa hiện số. Trước đó giữ nguyên bố cục, đích CTA và canonical.
