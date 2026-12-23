@@ -81,7 +81,7 @@ Khi đổi nội dung chính của trang (chữ, ảnh, liên kết trong bài),
 
 ## Việc còn mở
 
-- [ ] Xem GA4 Realtime và báo cáo có `cta_click` chưa. Ngày 22/12 website đã gửi được sự kiện (máy chủ trả 204) nhưng Realtime chưa hiện số.
-- [ ] Xác minh Search Console, gửi sitemap và lưu mốc ban đầu (chi tiết ở checklist GBP).
+- [x] GA4 đã nhận số liệu: báo cáo Events ngày 22/12 có 2 `cta_click`, đúng bằng số lượt bấm thử (kiểm ngày 23/12/2026).
+- [ ] Search Console: tệp xác minh `public/googlee8e68a612577efbb.html` đã có trong mã, **không xóa**. Sau khi tệp lên website thì bấm Verify, gửi sitemap và lưu mốc ban đầu. Cách này xác minh `https://www.fairyshousehue.com/`; muốn xác minh cả tên miền thì thêm bản ghi TXT ở Squarespace.
 - [ ] Hoàn tất checklist GBP (GĐ4).
-- [ ] GĐ5: chọn CTA nổi bật và quyết định giữ hay gộp `homestay-hue.html`. Chỉ xét khi có đủ số liệu theo chu kỳ 28 ngày, dự kiến từ 28/12/2026 và dời lại nếu GA4 chưa hiện số. Trước đó giữ nguyên bố cục, đích CTA và canonical.
+- [ ] GĐ5: chọn CTA nổi bật và quyết định giữ hay gộp `homestay-hue.html`. Chỉ xét khi có đủ số liệu theo chu kỳ 28 ngày, dự kiến từ 28/12/2026. Trước đó giữ nguyên bố cục, đích CTA và canonical.
