@@ -12,11 +12,14 @@ Tệp này ghi những gì đã lên website, cách vận hành và việc còn 
 | [10](https://github.com/phongbao-uopeopleuni/fairyhouse/pull/10) | 22/12/2026 | Hiệu ứng cuộn và chuyển ảnh phòng nhẹ hơn |
 | [11](https://github.com/phongbao-uopeopleuni/fairyhouse/pull/11) | 22/12/2026 | Chỉ hỏi quyền đo một lần trong mỗi phiên truy cập |
 
+**Nền có từ trước (13/06 và 29/06/2026, commit `88f545f`, `d7dc09c`, `85f5c99`):** đổi tên miền trong mã sang `.com`, viết lại title và description, thêm dữ liệu có cấu trúc, tạo `homestay-hue.html` làm trang đích cho quảng cáo Google, thêm từ khóa "kỳ nghỉ".
+
 ### Kỹ thuật
 - `robots.txt` và `sitemap.xml` (25 URL) nằm trong `public/` để có trong bản build.
 - Ảnh cần URL cố định (logo, ảnh chia sẻ, ảnh trong dữ liệu có cấu trúc) nằm trong `public/assets/images/`.
 - Mọi trang có canonical, trừ hai trang 404. Các cặp trang Việt/Anh tương đương có hreflang hai chiều.
 - `noindex`: hai trang 404, chính sách riêng tư và điều khoản, cả hai ngôn ngữ. Các trang này không có trong sitemap.
+- Dữ liệu có cấu trúc có ở `index.html`, `homestay-hue.html` và `bai-viet/an-gi-o-hue.html`; trang tiếng Anh chưa có. Không tự thêm điểm đánh giá.
 - Trang `lien-he.html` không tồn tại; link liên hệ trỏ về khối liên hệ ở chân trang.
 
 ### Nội dung và giao diện
@@ -28,6 +31,7 @@ Tệp này ghi những gì đã lên website, cách vận hành và việc còn 
 ## Đo lượt bấm liên hệ (GA4)
 
 - Property **Fairy House Website**, mã đo `G-7359V5NFE0`, đặt ở `assets/js/consent.js`. Để trống mã là tắt đo và không hiện thanh hỏi.
+- Cài đặt trong GA4 (22/12/2026): tiền VND, giờ Việt Nam; đo tự động chỉ bật lượt xem trang và cuộn trang; tắt Google signals và chia sẻ dữ liệu; ba nhãn bên dưới đã đăng ký làm thứ nguyên tùy chỉnh.
 - Google Analytics chỉ tải khi khách bấm "Đồng ý" và chỉ trên `www.fairyshousehue.com`. Preview và localhost không gửi số liệu.
 - Trình duyệt bật Global Privacy Control được coi như từ chối và không bị hỏi.
 - Lựa chọn lưu trong `sessionStorage` của tab: chuyển trang hay tải lại không hỏi lại, phiên mới thì hỏi lại. Khách đổi ý bằng "Tùy chọn riêng tư" ở chân trang.
@@ -39,14 +43,19 @@ Tệp này ghi những gì đã lên website, cách vận hành và việc còn 
 | `cta_placement` | `floating`, `header`, `footer`, `hero`, `room_widget`, `feedback`, `room_card`, `content` |
 | `page_language` | `vi`, `en` |
 
+- Nút mới ở đầu trang muốn tính là `hero` thì thêm `data-cta-placement="hero"` vào khối chứa nút.
+- `feedback` là khối góp ý, không tính là lượt hỏi phòng.
 - `booking` là lượt bấm sang trang phòng ở nút được đánh dấu `data-conversion="booking_cta"`, **không phải** lượt đặt phòng.
-- Không gửi tên, số điện thoại, chữ trên nút hay URL đích của khách trong nhãn.
+- Nhãn không chứa thông tin khách, số điện thoại, chữ trên nút hay URL đích.
+- Đoạn Google Tag Manager trong `index.html` và `homestay-hue.html` đang bị ẩn (chú thích HTML), chưa dùng. Đừng bật lên: nó sẽ tải trước khi khách đồng ý.
 - Số liệu chỉ gồm khách đã đồng ý, nên thấp hơn thực tế. Dùng để so các kênh, không dùng làm tổng số khách liên hệ.
 - Ngày 22/12/2026 có vài lượt bấm thử; bỏ ngày này khi phân tích.
 
 **Khi đổi số điện thoại, link Zalo, Messenger hoặc bản đồ:** sửa cả `CHANNELS` trong `assets/js/cta-tracking.js`, nếu không lượt bấm sẽ không được đếm.
 
 **Khi đổi cách đo:** cập nhật cả hai trang chính sách riêng tư (`chinh-sach-rieng-tu.html` và `en/chinh-sach-rieng-tu.html`).
+
+**Khi website tải thêm nội dung từ nơi khác** (ví dụ ảnh áp phích sự kiện đặt ở website khác): cập nhật mục "Dịch vụ giúp website hoạt động" trong hai trang đó.
 
 ## Trang Điều khoản & quy định
 
@@ -71,6 +80,7 @@ Trang HTML mới phải được thêm vào `vite.config.ts`, nếu không sẽ 
 ## Việc còn mở
 
 - [ ] Xem GA4 Realtime và báo cáo có `cta_click` chưa. Ngày 22/12 website đã gửi được sự kiện (máy chủ trả 204) nhưng Realtime chưa hiện số.
+- [ ] Cập nhật `lastmod` trong sitemap: các trang đã đổi ngày 22/12 nhưng sitemap vẫn ghi ngày cũ.
 - [ ] Xác minh Search Console, gửi sitemap và lưu mốc ban đầu (chi tiết ở checklist GBP).
 - [ ] Hoàn tất checklist GBP (GĐ4).
 - [ ] GĐ5: chọn CTA nổi bật và quyết định giữ hay gộp `homestay-hue.html`. Chỉ xét khi có đủ số liệu theo chu kỳ 28 ngày, dự kiến từ 28/12/2026 và dời lại nếu GA4 chưa hiện số. Trước đó giữ nguyên bố cục, đích CTA và canonical.
