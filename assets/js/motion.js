@@ -1,8 +1,14 @@
 const REVEAL_TARGETS = [
-  '.about-block__img', '.about-block__content', '.map-embed', '.map-info',
+  '.about-block__content', '.map-embed', '.map-info',
   '.section__meta', '.grid-3 .card',
   '.features-grid .feature-box', '.about-block__list-item',
-  '.room-showcase__media', '.room-showcase__content', '.gallery-item-wrapper',
+  '.room-showcase__content',
+].join(', ');
+
+// Frames that crop their photo (overflow: hidden), so the photo can zoom inside them.
+const PHOTO_FRAMES = [
+  '.gallery-item-wrapper', '.card__img-wrapper', '.about-block__img',
+  '.room-showcase__media', '.blog-showcase__img-box', '.photo-frame',
 ].join(', ');
 
 const reducedMotion = win => win.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -18,6 +24,36 @@ export function initScrollReveal(win) {
   }, { threshold: 0.01 });
   // Content is visible by default, including if the observer or JS fails.
   win.document.querySelectorAll(REVEAL_TARGETS).forEach(element => observer.observe(element));
+}
+
+// Photos below the fold wait slightly zoomed in, then settle when they scroll into view.
+export function initPhotoReveal(win) {
+  if (!('IntersectionObserver' in win) || reducedMotion(win)) return;
+  const armed = new Set();
+  const seen = new Set();
+  const observer = new win.IntersectionObserver((entries, instance) => {
+    let order = 0;
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) {
+        // Armed only once the observer has reported, so photos stay normal if it never runs.
+        if (!seen.has(target)) {
+          target.classList.add('photo-armed');
+          armed.add(target);
+        }
+        seen.add(target);
+        continue;
+      }
+      seen.add(target);
+      instance.unobserve(target);
+      if (!armed.delete(target)) continue;
+      target.classList.remove('photo-armed');
+      if (reducedMotion(win)) continue;
+      // Photos that arrive together follow one another.
+      target.style.setProperty('--photo-delay', `${Math.min(order++, 3) * 90}ms`);
+      target.classList.add('photo-in');
+    }
+  }, { threshold: 0.15 });
+  win.document.querySelectorAll(PHOTO_FRAMES).forEach(frame => observer.observe(frame));
 }
 
 export function initRoomGallery(win, makeKeyboardButton) {
@@ -55,7 +91,10 @@ export function initRoomGallery(win, makeKeyboardButton) {
           item.setAttribute('aria-pressed', String(active));
         });
         if (!reducedMotion(win) && main.animate) {
-          fade = main.animate([{ opacity: 0.75 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+          fade = main.animate(
+            [{ opacity: 0.4, scale: 1.05 }, { opacity: 1, scale: 1 }],
+            { duration: 600, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+          );
         }
       };
       image.onerror = () => {

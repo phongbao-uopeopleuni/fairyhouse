@@ -1146,6 +1146,48 @@ p {
   line-height: 1.5;
 }
 
+/* Fills the poster area with the key facts when an event has no picture */
+.event-card__poster--text {
+  flex: 1;
+  justify-content: center;
+  gap: 1.1rem;
+  min-height: 210px;
+  padding: 1.75rem 1.25rem;
+  text-align: center;
+}
+
+.event-card__poster-lead {
+  color: var(--color-accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.event-card__poster-times {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 2.25rem;
+  list-style: none;
+}
+
+.event-card__poster-times strong {
+  display: block;
+  color: var(--color-primary);
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+  line-height: 1.2;
+}
+
+.event-card__poster-times span,
+.event-card__poster-place {
+  color: var(--text-main);
+  font-size: 0.92rem;
+}
+
 .event-card__expand {
   margin-top: auto;
   padding: 0 1.25rem 1.25rem;
@@ -1362,13 +1404,6 @@ p {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: var(--transition-normal);
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .card:hover .card__img {
-    transform: scale(1.03);
-  }
 }
 
 .card__badge {
@@ -2129,7 +2164,8 @@ textarea.form-input {
   text-decoration: underline;
 }
 
-/* FLOATING CO CẤU CTA - CHỈ CHỮ, XẾP DỌC, BOTTOM RIGHT */
+/* FLOATING CTA: one markup on every page, three layouts so it never sits on the content.
+   from 1600px: pills with text; 1280-1599px: round icons in the page margin; below: bottom dock */
 .floating-cta {
   position: fixed;
   bottom: 20px;
@@ -2223,6 +2259,15 @@ textarea.form-input {
   background-color: #f5f9ff;
 }
 
+.floating-cta__btn--whatsapp {
+  --cta-accent: #128c4b;
+  --cta-accent-soft: rgba(37, 211, 102, 0.18);
+}
+
+.floating-cta__btn--whatsapp:hover {
+  background-color: #f4fcf7;
+}
+
 .floating-cta__btn--facebook {
   --cta-accent: #1877f2;
   --cta-accent-soft: rgba(24, 119, 242, 0.15);
@@ -2246,7 +2291,7 @@ textarea.form-input {
   outline-offset: 2px;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1279.98px) {
   .floating-cta.floating-cta--dock {
     left: 50%;
     right: auto;
@@ -2256,7 +2301,7 @@ textarea.form-input {
     align-items: stretch;
     justify-content: center;
     gap: 0.4rem;
-    width: min(260px, calc(100vw - 1.25rem));
+    width: min(260px, calc(100vw - 8rem));
     padding: 0.45rem;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.72);
@@ -2325,6 +2370,40 @@ textarea.form-input {
   }
 }
 
+/* Laptops: the margin beside the 1200px container is too narrow for text pills */
+@media (min-width: 1280px) and (max-width: 1599.98px) {
+  .floating-cta.floating-cta--dock {
+    right: clamp(0.4rem, calc((100vw - 1152px) / 4 - 1.6rem), 1.5rem);
+    width: 44px;
+  }
+
+  .floating-cta.floating-cta--dock .floating-cta__btn {
+    justify-content: center;
+    min-height: 44px;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .floating-cta.floating-cta--dock .floating-cta__btn::after {
+    display: none;
+  }
+
+  .floating-cta.floating-cta--dock .floating-cta__text {
+    position: absolute;
+    right: calc(100% + 0.5rem);
+    padding: 0.55rem 0.8rem;
+    border-radius: 999px;
+    background: var(--color-primary);
+    color: #FFFFFF;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .floating-cta.floating-cta--dock .floating-cta__btn:is(:hover, :focus-visible) .floating-cta__text {
+    visibility: visible;
+  }
+}
+
 /* 404 Error page */
 .error-layout {
   padding: 8rem 0;
@@ -2358,26 +2437,6 @@ textarea.form-input {
 }
 
 /* RESPONSIVE BREAKPOINTS (MOBILE FIRST) */
-
-/* Tiny Mobile */
-@media (max-width: 360px) {
-  .floating-cta {
-    bottom: 15px;
-    right: 15px;
-    width: min(176px, calc(100vw - 1.5rem));
-    gap: 8px;
-  }
-  .floating-cta__btn {
-    gap: 0.55rem;
-    padding: 0.62rem 0.72rem;
-    font-size: 0.71rem;
-  }
-  .floating-cta__icon {
-    width: 2.1rem;
-    height: 2.1rem;
-    flex-basis: 2.1rem;
-  }
-}
 
 /* Tablets (min-width: 768px) */
 @media (min-width: 768px) {
@@ -2601,12 +2660,6 @@ textarea.form-input {
     transform: translateY(-2px) !important;
     box-shadow: var(--shadow-lg) !important;
   }
-  .gallery-item-wrapper:hover .gallery-item-img {
-    transform: scale(1.03);
-  }
-}
-.gallery-item-img {
-  transition: transform var(--transition-normal);
 }
 .gallery-item-overlay {
   transition: background var(--transition-fast);
@@ -2947,16 +3000,25 @@ body.page-home .section {
   transform: translateY(-2px);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1279.98px) {
   .scroll-to-top {
-    bottom: 1.5rem;
-    left: 1.5rem;
+    bottom: calc(1.35rem + env(safe-area-inset-bottom));
+    left: clamp(0.4rem, calc((100vw - 260px) / 2 - 3.2rem), 1.5rem);
     width: 44px;
     height: 44px;
   }
   .scroll-to-top svg {
     width: 18px;
     height: 18px;
+  }
+}
+
+@media (min-width: 1280px) and (max-width: 1599.98px) {
+  .scroll-to-top {
+    left: clamp(0.4rem, calc((100vw - 1152px) / 4 - 1.6rem), 1.5rem);
+    bottom: 0.75rem;
+    width: 44px;
+    height: 44px;
   }
 }
 
@@ -3402,7 +3464,6 @@ h3 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform var(--transition-normal);
 }
 
 .gallery-item__overlay {
@@ -3496,15 +3557,6 @@ h3 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .room-showcase__media img {
-    transition: transform 360ms ease-out;
-  }
-  .room-showcase__media:hover img {
-    transform: scale(1.03);
-  }
 }
 
 .room-showcase__content h2,
@@ -3859,25 +3911,6 @@ h3 {
     padding: 1.25rem;
   }
 
-  .floating-cta {
-    right: 0.55rem;
-    bottom: calc(0.75rem + env(safe-area-inset-bottom));
-    gap: 0.42rem;
-    width: min(144px, calc(100vw - 1rem));
-  }
-
-  .floating-cta__btn {
-    min-height: 36px;
-    padding: 0.46rem 0.58rem;
-    font-size: 0.72rem;
-    box-shadow: 0 4px 14px rgba(44, 31, 29, 0.14);
-  }
-
-  .scroll-to-top {
-    left: 0.9rem;
-    bottom: calc(5.25rem + env(safe-area-inset-bottom));
-  }
-
   .nav-menu {
     left: auto;
     right: 0;
@@ -4072,5 +4105,117 @@ h1, h2, h3 {
 
   .btn:hover {
     transform: none;
+  }
+}
+
+/* ==========================================================================
+   PHOTO EFFECTS
+   Entrance uses the `scale` property and hover uses `transform`, so both can run together.
+   ========================================================================== */
+.gallery-item-wrapper {
+  position: relative;
+  border-radius: 12px;
+}
+
+.photo-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Entrance: classes come from initPhotoReveal in motion.js */
+  .photo-armed {
+    scale: 0.96;
+  }
+
+  .photo-armed img {
+    opacity: 0.5;
+    scale: 1.16;
+  }
+
+  .photo-in {
+    animation: photo-frame-in 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--photo-delay, 0ms) backwards;
+  }
+
+  .photo-in img {
+    animation: photo-settle 1500ms cubic-bezier(0.22, 1, 0.36, 1) var(--photo-delay, 0ms) backwards;
+  }
+
+  /* One slow push-in on the cover photo, then it rests */
+  .hero::before {
+    animation: hero-push-in 14s cubic-bezier(0.33, 0, 0.3, 1) forwards;
+  }
+}
+
+@keyframes photo-frame-in {
+  from { scale: 0.96; }
+}
+
+@keyframes photo-settle {
+  from { opacity: 0.5; scale: 1.16; }
+}
+
+@keyframes hero-push-in {
+  to { scale: 1.08; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.gallery-item-wrapper, .card__img-wrapper, .about-block__img, .room-showcase__media,
+    .blog-showcase__img-box, .photo-frame, .room-gallery__main, .room-gallery__thumb) img {
+    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :is(.gallery-item-wrapper, .card, .about-block__img, .room-showcase__media,
+    .blog-showcase__img-box, .photo-frame, .room-gallery__thumb):hover img {
+    transform: scale(1.07);
+  }
+
+  .room-gallery__main:hover img {
+    transform: scale(1.03);
+  }
+
+  /* Soft light passing over the photo */
+  :is(.gallery-item-wrapper, .card__img-wrapper, .about-block__img, .room-showcase__media,
+    .blog-showcase__img-box, .photo-frame)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%);
+    transform: translateX(-100%);
+    pointer-events: none;
+  }
+
+  :is(.gallery-item-wrapper, .about-block__img, .room-showcase__media, .blog-showcase__img-box,
+    .photo-frame):hover::after,
+  .card:hover .card__img-wrapper::after {
+    transform: translateX(100%);
+    transition: transform 1000ms ease-out;
+  }
+}
+
+/* Gallery photos open full screen: say so on hover and keyboard focus */
+.gallery-item-wrapper::before {
+  content: "";
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232C1F1D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 4h5v5M9 20H4v-5M20 4l-6.500 6.500M4 20l6.500-6.500'/%3E%3C/svg%3E") center / 1.1rem no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-normal);
+}
+
+.gallery-item-wrapper:focus-visible::before {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gallery-item-wrapper:hover::before {
+    opacity: 1;
   }
 }

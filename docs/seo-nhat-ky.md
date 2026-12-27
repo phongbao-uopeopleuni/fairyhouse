@@ -11,6 +11,7 @@ Tệp này ghi những gì đã lên website, cách vận hành và việc còn 
 | [9](https://github.com/phongbao-uopeopleuni/fairyhouse/pull/9) | 22/12/2026 | Đếm nút xem phòng, sửa link và hreflang, checklist GBP (GĐ4) |
 | [10](https://github.com/phongbao-uopeopleuni/fairyhouse/pull/10) | 22/12/2026 | Hiệu ứng cuộn và chuyển ảnh phòng nhẹ hơn |
 | [11](https://github.com/phongbao-uopeopleuni/fairyhouse/pull/11) | 22/12/2026 | Chỉ hỏi quyền đo một lần trong mỗi phiên truy cập |
+| [15](https://github.com/phongbao-uopeopleuni/fairyhouse/pull/15) | 27/12/2026 | Cụm nút nổi không che nội dung, điền thẻ sự kiện trống, hiệu ứng cho ảnh |
 
 **Nền có từ trước (13/06 và 29/06/2026, commit `88f545f`, `d7dc09c`, `85f5c99`):** đổi tên miền trong mã sang `.com`, viết lại title và description, thêm dữ liệu có cấu trúc, tạo `homestay-hue.html` làm trang đích cho quảng cáo Google, thêm từ khóa "kỳ nghỉ".
 
@@ -56,6 +57,11 @@ Tệp này ghi những gì đã lên website, cách vận hành và việc còn 
 **Khi đổi cách đo:** cập nhật cả hai trang chính sách riêng tư (`chinh-sach-rieng-tu.html` và `en/chinh-sach-rieng-tu.html`).
 
 **Khi website tải thêm nội dung từ nơi khác** (ví dụ ảnh áp phích sự kiện đặt ở website khác): cập nhật mục "Dịch vụ giúp website hoạt động" trong hai trang đó.
+
+### Mốc đổi giao diện cần nhớ khi đọc số liệu
+
+- **27/12/2026 (PR 15), trước kỳ đo 28 ngày bắt đầu 28/12:** cụm nút nổi dùng chung một kiểu trên mọi trang. Dưới 1280px là thanh nút ở đáy; từ 1280 đến 1599px là nút tròn chỉ có biểu tượng, chữ hiện khi rê chuột; từ 1600px giữ nút có chữ. Kênh, link và nhãn đo không đổi. Lượt bấm `floating` trước và sau ngày này không so trực tiếp với nhau.
+- Cùng ngày, ảnh có thêm hiệu ứng khi cuộn tới và khi rê chuột. Có thể ảnh hưởng số liệu cuộn trang.
 
 ## Trang Điều khoản & quy định
 
