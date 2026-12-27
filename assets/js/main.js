@@ -6,7 +6,7 @@
 import '../css/consent.css';
 import './consent.js';
 import './cta-tracking.js';
-import { initScrollReveal, initRoomGallery } from './motion.js';
+import { initScrollReveal, initPhotoReveal, initRoomGallery } from './motion.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.events-list').forEach((list, listIndex) => {
@@ -612,6 +612,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 6. Scroll reveal
   initScrollReveal(window);
+  initPhotoReveal(window);
 
   // 7. Interactive Scroll to Top Button (Dynamic Injection & Scrolling)
   const initScrollToTop = () => {

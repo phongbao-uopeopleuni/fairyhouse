@@ -106,11 +106,12 @@ export function initConsent(win, id = GA_MEASUREMENT_ID) {
     else stopAnalytics(win, id);
   };
 
-  // Màn hình hẹp: đặt thanh ngay trên cụm nút Gọi/Zalo để không che nút.
+  // Khi cụm nút nằm ở đáy màn hình (dưới 1280px, xem .floating-cta--dock trong style.css):
+  // đặt thanh ngay trên cụm nút Gọi/Zalo để không che nút.
   const placeBar = () => {
     if (!bar) return;
     const cta = document.querySelector('.floating-cta');
-    const isNarrow = win.innerWidth < 768;
+    const isNarrow = win.innerWidth < 1280;
     bar.style.bottom = isNarrow && cta
       ? `${Math.round(win.innerHeight - cta.getBoundingClientRect().top + 10)}px`
       : '';
