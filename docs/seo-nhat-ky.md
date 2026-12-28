@@ -91,3 +91,17 @@ Khi đổi nội dung chính của trang (chữ, ảnh, liên kết trong bài),
 - [ ] Search Console: tệp xác minh `public/googlee8e68a612577efbb.html` đã có trong mã, **không xóa**. Sau khi tệp lên website thì bấm Verify, gửi sitemap và lưu mốc ban đầu. Cách này xác minh `https://www.fairyshousehue.com/`; muốn xác minh cả tên miền thì thêm bản ghi TXT ở Squarespace.
 - [ ] Hoàn tất checklist GBP (GĐ4).
 - [ ] GĐ5: chọn CTA nổi bật và quyết định giữ hay gộp `homestay-hue.html`. Chỉ xét khi có đủ số liệu theo chu kỳ 28 ngày, dự kiến từ 28/12/2026. Trước đó giữ nguyên bố cục, đích CTA và canonical.
+
+## Rà soát Search Console ngày 28/12/2026
+
+- Báo cáo "Alternate page with proper canonical tag" xác định /index.html là URL phụ có canonical đúng về /. Đã chuẩn hóa 51 liên kết nội bộ trên 17 tệp HTML (logo, menu, chân trang, breadcrumb, quay lại từ 404 và chuyển ngôn ngữ). Giữ nguyên canonical, hreflang, sitemap, nội dung trang và /en/index.html; không sửa 22 URL "Discovered – currently not indexed".
+- Chạy `npm run test:seo` để build và kiểm tra qua Vite Preview chỉ trên localhost. Kiểm tra từng URL sitemap trả 200, canonical tự trỏ, không noindex; quét các HTML đã build, metadata và JSON-LD để phát hiện link alias. Không dùng kết quả Vite để khẳng định hành vi redirect của Vercel.
+
+### Redirect dự phòng (CHƯA BẬT)
+
+Tệp `docs/vercel-index-redirect.candidate.json` chỉ là cấu hình chờ, KHÔNG phải `vercel.json` hoạt động. Quy tắc dự kiến chỉ chuyển /index.html sang / bằng HTTP 301, không chuyển /en/index.html, không đổi cleanUrls hoặc trailingSlash. Cú pháp statusCode theo [tài liệu chính thức Vercel](https://vercel.com/docs/project-configuration/vercel-json#redirects).
+
+1. Chỉ khi chủ hệ thống duyệt Preview, tạo nhánh Preview riêng, áp dụng cấu hình ứng viên vào `vercel.json` (nếu có cấu hình mới, chỉ thêm quy tắc, không ghi đè). Không chạy trên production.
+2. Sau khi Vercel Preview sẵn sàng, chạy `npm run test:seo:preview -- https://<preview>.vercel.app`. Kiểm tra bằng GET không tự theo redirect: /index.html phải trả 301 và Location đúng gốc Preview; / phải trả 200 và canonical production, /en/index.html phải trả 200 với canonical tiếng Anh.
+3. Chỉ khi cả ba kiểm tra đạt và được chủ hệ thống duyệt thì kích hoạt cấu hình trong nhánh phát hành. Nếu lỗi, giữ redirect chưa bật; không dùng wildcard hoặc chuyển hướng toàn bộ về trang chủ.
+4. Sau khi được duyệt triển khai production, kiểm lại 25 URL sitemap và hai trang chủ, phát hiện vòng lặp/chuỗi redirect, rồi mới xem xét Validate fix cho vấn đề đã thực sự xử lý. Không gửi xác thực Search Console khi chưa duyệt.
