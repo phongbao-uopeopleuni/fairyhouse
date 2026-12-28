@@ -31,8 +31,10 @@ function checkLink(value, page) {
   if (!value) return;
   let url;
   try { url = new URL(value, page); } catch { return; }
-  assert.ok(!(internalHosts.has(url.hostname) && url.pathname === '/index.html'),
-    page + ': internal link to deprecated /index.html: ' + value);
+  if (!internalHosts.has(url.hostname)) return;
+  assert.notEqual(url.pathname, '/index.html', page + ': internal link to deprecated /index.html: ' + value);
+  assert.ok(!['/en', '/en/'].includes(url.pathname),
+    page + ': use /en/index.html instead of the English homepage alias: ' + value);
 }
 
 function checkJsonLd(value, page) {
@@ -61,7 +63,7 @@ try {
   const sitemap = await get('/sitemap.xml');
   assert.equal(sitemap.status, 200, 'Sitemap must return HTTP 200');
   const urls = [...(await sitemap.text()).matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)].map(match => match[1]);
-  assert.ok(urls.length > 0, 'Empty sitemap');
+  assert.equal(urls.length, 25, 'Expected exactly 25 sitemap URLs');
   assert.equal(new Set(urls).size, urls.length, 'Duplicate sitemap URLs');
   assert.ok(urls.includes(canonicalOrigin + '/'), 'Vietnamese homepage missing from sitemap');
   assert.ok(urls.includes(canonicalOrigin + '/en/index.html'), 'English homepage missing from sitemap');
@@ -92,7 +94,7 @@ try {
     }
     pageCount++;
   }
-  console.log('PASS no deprecated Vietnamese homepage destination in ' + pageCount + ' built HTML files (anchors, metadata, JSON-LD)');
+  console.log('PASS no Vietnamese or English homepage aliases in ' + pageCount + ' built HTML files (anchors, metadata, JSON-LD)');
 
   const alias = await get('/index.html');
   assert.equal(alias.status, 200, 'Vite serves the original homepage alias');
