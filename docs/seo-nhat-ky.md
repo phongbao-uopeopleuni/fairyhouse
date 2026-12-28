@@ -11,6 +11,9 @@ Tệp này ghi những gì đã lên website, cách vận hành và việc còn 
 | [9](https://github.com/phongbao-uopeopleuni/fairyhouse/pull/9) | 22/12/2026 | Đếm nút xem phòng, sửa link và hreflang, checklist GBP (GĐ4) |
 | [10](https://github.com/phongbao-uopeopleuni/fairyhouse/pull/10) | 22/12/2026 | Hiệu ứng cuộn và chuyển ảnh phòng nhẹ hơn |
 | [11](https://github.com/phongbao-uopeopleuni/fairyhouse/pull/11) | 22/12/2026 | Chỉ hỏi quyền đo một lần trong mỗi phiên truy cập |
+| [12](https://github.com/phongbao-uopeopleuni/fairyhouse/pull/12) | 23/12/2026 | Tạo nhật ký này và cập nhật README (chỉ tài liệu) |
+| [13](https://github.com/phongbao-uopeopleuni/fairyhouse/pull/13) | 23/12/2026 | Cập nhật ngày sửa đổi (`lastmod`) của 25 trang trong sitemap |
+| [14](https://github.com/phongbao-uopeopleuni/fairyhouse/pull/14) | 23/12/2026 | Bản đồ đúng hồ sơ Google, khoảng cách đo thật, bỏ lời khách không rõ nguồn, tệp xác minh Search Console |
 | [15](https://github.com/phongbao-uopeopleuni/fairyhouse/pull/15) | 27/12/2026 | Cụm nút nổi không che nội dung, điền thẻ sự kiện trống, hiệu ứng cho ảnh |
 
 **Nền có từ trước (13/06 và 29/06/2026, commit `88f545f`, `d7dc09c`, `85f5c99`):** đổi tên miền trong mã sang `.com`, viết lại title và description, thêm dữ liệu có cấu trúc, tạo `homestay-hue.html` làm trang đích cho quảng cáo Google, thêm từ khóa "kỳ nghỉ".
