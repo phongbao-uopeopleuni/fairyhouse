@@ -5,24 +5,99 @@ const candidate = JSON.parse(await readFile(new URL('../docs/vercel-index-redire
 assert.deepEqual(candidate.redirects, [{ source: '/index.html', destination: '/', statusCode: 301 }]);
 console.log('PASS candidate file: exact /index.html -> /, HTTP 301');
 
-async function hasIndexRule(file, text) {
-  if (file !== 'vercel.ts') {
-    const config = JSON.parse(text);
-    return config.redirects?.some(rule => rule.source === '/index.html')
-      || config.routes?.some(rule => rule.src === '/index.html');
-  }
+// Fail closed: anything that may redirect /index.html but cannot be proven inactive is reported.
+const active = reason => ({ state: 'ACTIVE', reason });
+const unknown = reason => ({ state: 'CANNOT VERIFY', reason });
+const inactive = { state: 'inactive' };
+const rank = { inactive: 0, 'CANNOT VERIFY': 1, ACTIVE: 2 };
 
-  // Inspect literal rules without importing or running the deployment config.
-  const { default: ts } = await import('typescript');
-  const config = ts.createSourceFile(file, text, ts.ScriptTarget.Latest);
-  function containsRule(node) {
-    if (ts.isPropertyAssignment(node) && ['source', 'src'].includes(node.name.text)) {
-      assert.ok(ts.isStringLiteralLike(node.initializer), 'Cannot verify a dynamic source in vercel.ts');
-      return node.initializer.text === '/index.html';
-    }
-    return ts.forEachChild(node, containsRule);
+function sourceState(value, where) {
+  if (typeof value !== 'string') return unknown(where + ' is not a string literal');
+  const path = value.toLowerCase().replace(/\/+$/, '');
+  if (path === '/index.html') return active(where + ' = ' + value);
+  // A pattern can only match /index.html when its literal prefix is a prefix of /index.html.
+  const special = path.search(/[:()*?+{}[\]\\|^$]/);
+  return special >= 0 && '/index.html'.startsWith(path.slice(0, special))
+    ? unknown(where + ' pattern ' + value + ' may match /index.html') : inactive;
+}
+
+function jsonState(config) {
+  if (config.cleanUrls === true) return active('cleanUrls: true redirects /index.html to /');
+  if (config.bulkRedirectsPath !== undefined) return unknown('bulkRedirectsPath is not inspected');
+  if (config.redirects !== undefined && !Array.isArray(config.redirects)) return unknown('redirects is not an array');
+  if (config.routes !== undefined && !Array.isArray(config.routes)) return unknown('routes is not an array');
+  for (const [i, rule] of (config.redirects ?? []).entries()) {
+    const state = sourceState(rule?.source, 'redirects[' + i + '].source');
+    if (state !== inactive) return state;
   }
-  return containsRule(config);
+  for (const [i, route] of (config.routes ?? []).entries()) {
+    const redirects = (route?.status >= 300 && route?.status < 400)
+      || Object.keys(route?.headers ?? {}).some(key => key.toLowerCase() === 'location');
+    if (!redirects) continue;
+    if (typeof route.src !== 'string') return unknown('routes[' + i + '].src is not a string');
+    let pattern;
+    try { pattern = new RegExp(route.src, 'i'); } catch { return unknown('routes[' + i + '].src is not a valid regex'); }
+    if (pattern.test('/index.html')) return active('routes[' + i + '].src ' + route.src + ' matches /index.html');
+  }
+  return inactive;
+}
+
+// Inspect vercel.ts statically; never import or run the deployment config.
+async function tsState(text) {
+  const { default: ts } = await import('typescript');
+  let result = inactive;
+  const flag = state => { if (rank[state.state] > rank[result.state]) result = state; };
+  const unwrap = node => ts.isAsExpression(node) || ts.isSatisfiesExpression(node) || ts.isParenthesizedExpression(node)
+    ? unwrap(node.expression) : node;
+  function visit(node, inRules) {
+    if (ts.isImportDeclaration(node) || (ts.isExportDeclaration(node) && node.moduleSpecifier)) {
+      const from = ts.isStringLiteral(node.moduleSpecifier) ? node.moduleSpecifier.text : '';
+      if (!/^@vercel\/config(\/|$)/.test(from)) flag(unknown('imports ' + (from || 'a module')));
+    }
+    if (ts.isCallExpression(node) && (node.expression.kind === ts.SyntaxKind.ImportKeyword
+      || (ts.isIdentifier(node.expression) && node.expression.text === 'require'))) flag(unknown('dynamic import or require'));
+    if (ts.isStringLiteralLike(node) && node.text.toLowerCase().replace(/\/+$/, '') === '/index.html') {
+      flag(active('string literal ' + node.text));
+    }
+    let startsRules = false;
+    if (ts.isPropertyAssignment(node) || ts.isShorthandPropertyAssignment(node)) {
+      const name = ts.isIdentifier(node.name) || ts.isStringLiteral(node.name) ? node.name.text : undefined;
+      if (name === undefined) flag(unknown('computed property name'));
+      if (name === 'bulkRedirectsPath') flag(unknown('bulkRedirectsPath is not inspected'));
+      if (name === 'cleanUrls') {
+        const value = ts.isPropertyAssignment(node) ? unwrap(node.initializer) : undefined;
+        if (value?.kind === ts.SyntaxKind.TrueKeyword) flag(active('cleanUrls: true redirects /index.html to /'));
+        else if (value?.kind !== ts.SyntaxKind.FalseKeyword) flag(unknown('cleanUrls is not a literal boolean'));
+      }
+      if (name === 'redirects' || name === 'routes') {
+        startsRules = true;
+        const value = ts.isPropertyAssignment(node) ? unwrap(node.initializer) : undefined;
+        if (!value || !ts.isArrayLiteralExpression(value)) flag(unknown(name + ' is not an array literal'));
+        else for (const element of value.elements) {
+          const rule = unwrap(element);
+          if (ts.isCallExpression(rule)) {
+            // Helpers such as routes.redirect(source, destination) take the source first.
+            const first = rule.arguments[0] && unwrap(rule.arguments[0]);
+            flag(first && ts.isStringLiteralLike(first) ? sourceState(first.text, name + ' helper source') : unknown('dynamic helper source'));
+          } else if (!ts.isObjectLiteralExpression(rule)) {
+            flag(unknown(name + ' entry is not a literal object or helper call'));
+          }
+        }
+      }
+    }
+    if (inRules) {
+      if (ts.isShorthandPropertyAssignment(node) || ts.isSpreadElement(node) || ts.isSpreadAssignment(node)) {
+        flag(unknown('shorthand or spread inside redirect rules'));
+      }
+      if (ts.isPropertyAssignment(node) && ['source', 'src'].includes(node.name.text)) {
+        const value = unwrap(node.initializer);
+        flag(ts.isStringLiteralLike(value) ? sourceState(value.text, node.name.text) : unknown('dynamic ' + node.name.text));
+      }
+    }
+    ts.forEachChild(node, child => visit(child, inRules || startsRules));
+  }
+  visit(ts.createSourceFile('vercel.ts', text, ts.ScriptTarget.Latest, true), false);
+  return result;
 }
 
 if (process.argv.length > 2) {
@@ -70,7 +145,8 @@ if (process.argv.length > 2) {
       if (error.code === 'ENOENT') continue;
       throw error;
     }
-    assert.ok(!await hasIndexRule(file, text), 'ACTIVE /index.html rule in ' + file + ' at repository root');
+    const { state, reason } = file === 'vercel.ts' ? await tsState(text) : jsonState(JSON.parse(text));
+    assert.equal(state, 'inactive', state + ' /index.html redirect in ' + file + ' at repository root: ' + reason);
     console.log('PASS ' + file + ': /index.html rule is inactive');
   }
   console.log('PENDING HTTP 301 on Vercel Preview (no active /index.html rule in root config, no requests sent)');
